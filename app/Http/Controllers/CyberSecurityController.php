@@ -33,6 +33,24 @@ class CyberSecurityController extends Controller
             ]);
         }
 
+        // Support normalized input parameters from both standalone challenge and legacy forms
+        $fullName = $request->input('full_name') ?: $request->input('name');
+        $workEmail = $request->input('work_email') ?: $request->input('email');
+        $company = $request->input('company');
+        $phone = $request->input('phone');
+        $teamSize = $request->input('team_size', '1-10 employees');
+        $auditInterest = $request->input('audit_interest') ?: $request->input('interest');
+        $notes = $request->input('notes') ?: $request->input('message');
+        $assessmentRaw = $request->input('assessment');
+
+        $request->merge([
+            'full_name'      => $fullName,
+            'work_email'     => $workEmail,
+            'company'        => $company,
+            'audit_interest' => $auditInterest,
+            'notes'          => $notes,
+        ]);
+
         $validated = $request->validate([
             'full_name'      => 'required|string|max:255',
             'work_email'     => 'required|email|max:255',
@@ -52,6 +70,14 @@ class CyberSecurityController extends Controller
         }
         if (!empty($validated['notes'])) {
             $details[] = 'Notes: ' . $validated['notes'];
+        }
+        if (!empty($assessmentRaw)) {
+            $assessment = is_string($assessmentRaw) ? json_decode($assessmentRaw, true) : $assessmentRaw;
+            if (is_array($assessment)) {
+                $score = $assessment['score'] ?? null;
+                $priorities = isset($assessment['priorities']) && is_array($assessment['priorities']) ? implode(', ', $assessment['priorities']) : null;
+                $details[] = "Blind-Spot Assessment: {$score}% score | Priorities: {$priorities}";
+            }
         }
 
         $painPoint = implode(" | ", $details);
