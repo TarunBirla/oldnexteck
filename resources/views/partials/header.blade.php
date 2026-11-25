@@ -227,11 +227,11 @@
         padding: 0 clamp(1rem, 2.5vw, 2.5rem);
     }
 
-    /* Nexteck Brand Logo: Lowercase 'nexteck' + Multi-Color Arc Dots */
+    /* Nexteck Brand Logo: Lowercase 'nexteck' + Apex Chevrons */
     .wp-logo-brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.35rem;
         text-decoration: none;
         color: #2E1E54;
         flex-shrink: 0;
@@ -247,7 +247,13 @@
     .wp-brand-dots {
         display: inline-flex;
         align-items: center;
-        margin-top: -2px;
+        margin-top: -1px;
+    }
+    .wp-brand-dots svg {
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wp-logo-brand:hover .wp-brand-dots svg {
+        transform: translateX(3px);
     }
 
     /* Navigation Menu */
@@ -567,17 +573,13 @@
 <!-- Nexteck Enterprise Main Clean Navigation Bar -->
 <nav class="wp-navbar" aria-label="Main Navigation">
     <div class="wp-nav-in">
-        <!-- Logo: nexteck + spectrum dot arc -->
+        <!-- Logo: nexteck + Apex Chevrons -->
         <a class="wp-logo-brand" href="{{ route('home') }}" aria-label="Nexteck Home">
             <span class="wp-brand-text">nexteck</span>
             <span class="wp-brand-dots" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 30 30" fill="none">
-                    <circle cx="15" cy="3.5" r="2.4" fill="#78BE20"/>
-                    <circle cx="23" cy="7.5" r="2.4" fill="#00A3AD"/>
-                    <circle cx="26.5" cy="15" r="2.8" fill="#2E1E54"/>
-                    <circle cx="23" cy="22.5" r="2.4" fill="#E4007C"/>
-                    <circle cx="15" cy="26.5" r="2.4" fill="#FFB81C"/>
-                    <circle cx="7" cy="22.5" r="2.2" fill="#0072CE"/>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="flex-shrink-0">
+                    <path d="M5 4L11 12L5 20" stroke="#0072CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 4L18 12L12 20" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </span>
         </a>
