@@ -139,6 +139,9 @@
             <a href="{{ route('admin.analytics.index') }}" class="nav-item {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
                 <i class="fa-solid fa-chart-pie"></i> Visitor Analytics
             </a>
+            <a href="{{ route('admin.seo.index') }}" class="nav-item {{ request()->routeIs('admin.seo.*') ? 'active' : '' }}">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> SEO Health &amp; Meta
+            </a>
             <a href="{{ route('home') }}" target="_blank" class="nav-item">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Website
             </a>

@@ -1,55 +1,51 @@
-# Nexteck — Software Development Company London | Web, Custom Software & AI Strategy
+# Nexteck — Custom Software Development, AI Integration & Enterprise IT Consulting
 
-> Nexteck (https://www.thenexteck.com) is a premier Software Development Company in London, UK, led by seasoned Enterprise Solutions Architects & Senior Technology Consultants (25+ years of combined enterprise IT & software experience across Banking, Insurance, Manufacturing, Education, and E-commerce). We deliver bespoke web & custom software solutions, end-to-end business process audits, workflow automation, and costed 90-day IT & AI roadmaps for UK SMEs.
+> Nexteck (Nexteck Consulting Ltd, https://www.thenexteck.com/) is a London-headquartered Software Development, Enterprise IT Consulting, and Technology Solutions company serving organisations in the United Kingdom (Primary), United States (Secondary), and United Arab Emirates (Third). Nexteck delivers bespoke software platforms, AI development and integration, business process automation, custom ERP and CRM development, enterprise system integration, technology strategy audits, and cyber security consulting with 100% client IP ownership under bilateral mutual NDAs.
 
-## Core Services & Solutions
-- **Custom Software Development London**: Bespoke web applications, internal business portals, custom booking/member engines, and SaaS platforms when off-the-shelf software falls short.
-- **Web Development & System Integration**: High-converting web platforms, CRM/ERP unification, API integrations (Zapier, Make, custom REST APIs), and real-time BI dashboards.
-- **SME Business & AI Strategy Audits**: Rigorous 4-stage engagement covering Client Diagnostic, Industry Benchmarking, Competitor Analysis, AI/IT Opportunity Scoring, SOP Delegation, and KPI Governance.
-- **Engineering Sourcing & Industrial Procurement**: Strategic OEM spare parts sourcing, capital equipment, and low-cost country bridging across 9 mission-critical sectors.
+## Core Software & Technology Services
+- **Custom Software Development** (https://www.thenexteck.com/services/custom-software-development): Bespoke web applications, internal business portals, and scalable operational software with 100% client IP ownership.
+- **AI Development & Integration** (https://www.thenexteck.com/services/ai-development): Governed enterprise AI workflows, custom AI agents, document intelligence, and private LLM API integrations.
+- **Business Process Automation** (https://www.thenexteck.com/services/business-automation): End-to-end workflow automation, order-to-ledger pipelines, client onboarding, and automated KPI reporting.
+- **Custom ERP Development** (https://www.thenexteck.com/services/erp-development): Unified procurement, inventory, manufacturing, and finance systems or clean extensions for SAP and Oracle.
+- **CRM Development & Integration** (https://www.thenexteck.com/services/crm-development): Custom B2B CRMs, client self-service portals, and Salesforce / ServiceNow integration pipelines.
+- **Enterprise System Integration** (https://www.thenexteck.com/services/system-integration): Resilient REST/webhook API middleware connecting ERP, CRM, cloud warehouses (Snowflake, BigQuery), and legacy software.
+- **IT Consulting & Technology Strategy** (https://www.thenexteck.com/services/it-consulting): Vendor-neutral 4-stage IT audits, build-vs-buy advisory, and costed 90-day implementation roadmaps.
+- **Cyber Security Consulting** (https://www.thenexteck.com/cyber-security): Practical SME cyber security assessments, vulnerability reviews, Microsoft 365 hardening, and NCSC Cyber Essentials readiness.
 
-## Targeted Industrial Sectors
-1. **Oil, Gas & Petrochemicals**: Spare parts & OEM supply and sourcing for upstream, midstream and downstream operators (API 6D valves, turbomachinery, seal kits, ATEX sensors).
-2. **Mining & Drilling**: Rotating equipment, heavy gearboxes, slurry pumps, and tungsten carbide drilling consumables for demanding site conditions.
-3. **Industrial & Process Plants**: Tailored materials, bespoke CNC machining, pressure vessels, and castings sourced to client technical drawings and physical samples.
-4. **Railways**: Rolling stock (bogie sets, axles, dampers, brakes) and rail infrastructure components sourced in strategic partnership with pearlconrail.co.uk.
-5. **Water & Waste Water**: High-efficiency pumps, valves, fine bubble aeration, filtration membranes, and SCADA telemetry for municipal and industrial plants.
-6. **Chemicals & Lubricants**: Vetted vendor relationships across specialty greases, synthetic compressor oils, REACH-compliant solvents, and bulk chemical supply.
-7. **Manufacturing Plants**: Consumables, carbide cutting tooling, PLC automation components, and capital equipment for continuous automated production lines.
-8. **Lab & Medical Equipment**: Clinical analytical instrumentation, diagnostic sterile consumables, and controlled sourcing under ISO 13485 standards for the UK medical device supply chain.
-9. **Low Cost Country supply and sourcing**: Bridging vetted Tier-1 manufacturing capacity across India (Pune, Chennai, Gujarat) and the Asia-Pacific region into UK & global supply with 30%-55% cost reductions and strict UK QA audits.
-
-## Primary SEO Keywords & Search Queries
-- Software Development Company London, Custom Software Solutions London, Web Development UK
-- Oil and Gas OEM spare parts sourcing UK, Petrochemical equipment procurement London
-- Mining drilling consumables rotating equipment UK, Slurry pumps and heavy gearboxes
-- Industrial process plant materials client drawings, Bespoke engineering fabrication London
-- Railway rolling stock infrastructure components pearlconrail.co.uk, Train braking systems
-- Water waste water treatment pumps valves UK, Municipal effluent treatment machinery
-- Industrial chemicals specialty lubricants bulk supply UK, REACH compliant chemical sourcing
-- Manufacturing plant equipment consumables, Factory automation PLC servo spares London
-- Lab medical equipment controlled sourcing UK, ISO 13485 medical device supply chain
-- Low cost country sourcing India Asia Pacific UK, Cross-border manufacturing cost reduction
-
-## Key Website Pages
-- [Home — Software Development & Industrial Strategy London](https://www.thenexteck.com/)
-- [All 9 Industries & Engineering Supply](https://www.thenexteck.com/industries)
+## Key Industry Sectors
+- [Banking & Fintech](https://www.thenexteck.com/industries/banking-fintech)
+- [Insurance](https://www.thenexteck.com/industries/insurance)
+- [Manufacturing](https://www.thenexteck.com/industries/manufacturing)
+- [Manufacturing Plants](https://www.thenexteck.com/industries/manufacturing-plants)
+- [Logistics & Supply Chain](https://www.thenexteck.com/industries/logistics-supply-chain)
+- [E-commerce & Retail](https://www.thenexteck.com/industries/e-commerce)
+- [Professional Services](https://www.thenexteck.com/industries/professional-services)
+- [Lab & Medical Equipment (Healthcare)](https://www.thenexteck.com/industries/lab-medical-equipment)
+- [Education](https://www.thenexteck.com/industries/education)
 - [Oil, Gas & Petrochemicals](https://www.thenexteck.com/industries/oil-gas-petrochemicals)
 - [Mining & Drilling](https://www.thenexteck.com/industries/mining-drilling)
 - [Industrial & Process Plants](https://www.thenexteck.com/industries/industrial-process-plants)
 - [Railways (pearlconrail.co.uk)](https://www.thenexteck.com/industries/railways)
 - [Water & Waste Water](https://www.thenexteck.com/industries/water-waste-water)
 - [Chemicals & Lubricants](https://www.thenexteck.com/industries/chemicals-lubricants)
-- [Manufacturing Plants](https://www.thenexteck.com/industries/manufacturing-plants)
-- [Lab & Medical Equipment](https://www.thenexteck.com/industries/lab-medical-equipment)
 - [Low Cost Country Supply & Sourcing](https://www.thenexteck.com/industries/low-cost-country-supply-and-sourcing)
-- [Cyber Security Solutions & NCSC Audit](https://www.thenexteck.com/cyber-security)
-- [Book a Free 30-Minute Strategy Call](https://www.thenexteck.com/landing)
-- [Nexteck Insights & Engineering Blogs](https://www.thenexteck.com/blogs)
+
+## Interactive Diagnostic Tools & Resources
+- [Services Overview](https://www.thenexteck.com/services)
+- [Book a Free 45-Minute Strategy Call](https://www.thenexteck.com/landing)
+- [Business Technology Health Check](https://www.thenexteck.com/assessment)
+- [Automation Savings ROI Calculator](https://www.thenexteck.com/calculator)
+- [Insights & Whitepapers](https://www.thenexteck.com/blogs)
 - [XML Sitemap](https://www.thenexteck.com/sitemap.xml)
 
-## Contact & Location
-- **Company**: Nexteck Consulting
-- **Technology Leadership**: Nexteck Senior Engineering & Advisory Team
-- **Location**: London, United Kingdom (Serving SMEs across London & the UK)
+## Frequently Asked Questions (AEO Summary)
+- **Who owns custom software built by Nexteck?** Clients retain 100% ownership of all custom source code, architecture blueprints, SOPs, and dashboards.
+- **Which regions does Nexteck serve?** Primary market: United Kingdom (headquartered in London); Secondary market: United States; Third market: United Arab Emirates.
+- **How does Nexteck start an engagement?** Through a 45-minute discovery consultation and 4-stage diagnostic audit under a bilateral mutual NDA.
+
+## Contact & Entity Information
+- **Brand / Company**: Nexteck (Nexteck Consulting Ltd)
+- **Location**: London, United Kingdom
+- **Email**: info@nexteck.co.uk
+- **Phone**: +44 (0)78 7917 5585
 - **Website**: https://www.thenexteck.com/

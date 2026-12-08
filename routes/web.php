@@ -8,12 +8,15 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ToolkitController;
 use App\Http\Controllers\CyberSecurityController;
 use App\Http\Controllers\IndustryController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminIndustryController;
 use App\Http\Controllers\Admin\AdminToolkitController;
 use App\Http\Controllers\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Admin\AdminSeoController;
 use App\Http\Controllers\EngagementController;
 use App\Http\Controllers\Admin\AdminEngagementController;
 use App\Models\User;
@@ -99,7 +102,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/home', function () {
-    return redirect()->route('home');
+    return redirect()->route('home', [], 301);
 });
 
 // Landing Page Route
@@ -110,9 +113,21 @@ Route::get('/landing', function () {
 // Form Submission Route
 Route::post('/submit-strategy-call', [LeadController::class, 'submitStrategyCall'])->name('lead.submit');
 
+// Dedicated Service Landing Pages
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
 // Frontend Blog Routes
 Route::get('/blogs', [BlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{slug}', [BlogController::class, 'show'])->name('blogs.show');
+
+// Legacy / Broken Industry Slug 301 Redirects
+Route::get('/industries/railways-pearlconrail', fn () => redirect()->route('industries.show', 'railways', 301));
+Route::get('/industries/rail-engineering', fn () => redirect()->route('industries.show', 'railways', 301));
+Route::get('/industries/smart-factory-automation', fn () => redirect()->route('industries.show', 'manufacturing-plants', 301));
+Route::get('/industries/financial-services', fn () => redirect()->route('industries.show', 'banking-fintech', 301));
+Route::get('/industries/healthcare', fn () => redirect()->route('industries.show', 'lab-medical-equipment', 301));
+Route::get('/industries/retail-ecommerce', fn () => redirect()->route('industries.show', 'e-commerce', 301));
 
 // Frontend Industry Routes
 Route::get('/industries', [IndustryController::class, 'index'])->name('industries.index');
@@ -121,13 +136,13 @@ Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name('ind
 // Frontend Cyber Security & System Audit Routes
 Route::get('/cyber-security', [CyberSecurityController::class, 'index'])->name('cybersecurity.index');
 Route::get('/cybersecurity', function () {
-    return redirect()->route('cybersecurity.index');
+    return redirect()->route('cybersecurity.index', [], 301);
 });
 Route::post('/cyber-security/audit', [CyberSecurityController::class, 'submitAudit'])->name('cybersecurity.submit');
 
-// Legacy SME Strategy & Tracking Toolkit Routes (Redirecting to Cyber Security)
+// Legacy SME Strategy & Tracking Toolkit Routes (301 Redirecting to Cyber Security)
 Route::get('/toolkit', function () {
-    return redirect()->route('cybersecurity.index');
+    return redirect()->route('cybersecurity.index', [], 301);
 })->name('toolkit.index');
 Route::post('/toolkit', [ToolkitController::class, 'store'])->name('toolkit.store');
 
@@ -190,14 +205,15 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Website Visitor Analytics & IP Tracker
     Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics.index');
     Route::delete('/analytics/{id}', [AdminAnalyticsController::class, 'destroy'])->name('analytics.destroy');
+
+    // SEO Health Dashboard & Metadata Editor
+    Route::get('/seo', [AdminSeoController::class, 'index'])->name('seo.index');
+    Route::get('/seo/{routeKey}/edit', [AdminSeoController::class, 'edit'])->name('seo.edit');
+    Route::put('/seo/{routeKey}', [AdminSeoController::class, 'update'])->name('seo.update');
 });
 
 // Dynamic XML Sitemap Route for SEO
-Route::get('/sitemap.xml', function () {
-    $blogs = Blog::where('is_active', true)->latest()->get();
-    $content = view('sitemap', compact('blogs'));
-    return response($content, 200)->header('Content-Type', 'text/xml');
-});
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // LLM / AI Search Discovery File (ChatGPT, Perplexity, Claude, Gemini)
 Route::get('/llms.txt', function () {
