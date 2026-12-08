@@ -52,6 +52,44 @@
             <small style="color: var(--muted);">Supported formats: JPG, PNG, WEBP (Max 4MB)</small>
         </div>
 
+        <div style="background: #FFFDF9; border: 1.5px solid #F5E8C7; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem;">
+            <h3 style="font-size: 1rem; color: #92400E; font-weight: 700; margin-bottom: 0.8rem;"><i class="fa-solid fa-magnifying-glass-chart"></i> Search Engine Optimization (SEO)</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                <div class="form-group">
+                    <label for="seo_title">SEO Title (Max 60 chars recommended)</label>
+                    <input type="text" id="seo_title" name="seo_title" class="form-control" value="{{ old('seo_title') }}" placeholder="Defaults to blog title | Nexteck">
+                </div>
+                <div class="form-group">
+                    <label for="focus_keyword">Focus Keyword</label>
+                    <input type="text" id="focus_keyword" name="focus_keyword" class="form-control" value="{{ old('focus_keyword') }}" placeholder="e.g. Custom Software Development UK">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="meta_description">Meta Description (Max 155 chars recommended)</label>
+                <textarea id="meta_description" name="meta_description" class="form-control" rows="2" style="min-height:70px;" placeholder="Concise summary for search results...">{{ old('meta_description') }}</textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                <div class="form-group">
+                    <label for="featured_image_alt">Featured Image ALT Text</label>
+                    <input type="text" id="featured_image_alt" name="featured_image_alt" class="form-control" value="{{ old('featured_image_alt') }}" placeholder="Descriptive ALT text for image">
+                </div>
+                <div class="form-group">
+                    <label for="author_name">Author Name</label>
+                    <input type="text" id="author_name" name="author_name" class="form-control" value="{{ old('author_name', 'Nexteck Architecture & Advisory Team') }}">
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="secondary_keywords">Secondary Keywords</label>
+                    <input type="text" id="secondary_keywords" name="secondary_keywords" class="form-control" value="{{ old('secondary_keywords') }}" placeholder="Comma separated keywords">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="canonical_url">Custom Canonical URL (Optional)</label>
+                    <input type="url" id="canonical_url" name="canonical_url" class="form-control" value="{{ old('canonical_url') }}" placeholder="Leave blank for automatic URL">
+                </div>
+            </div>
+        </div>
+
         <div class="form-group">
             <label for="sort_order">Sort Order (Default is 1)</label>
             <input type="number" id="sort_order" name="sort_order" class="form-control" value="{{ old('sort_order', 1) }}" min="1" placeholder="1">

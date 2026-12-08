@@ -122,6 +122,30 @@ class BlogController extends Controller
             }
         }
 
-        return view('blogs.show', compact('blog'));
+        $relatedBlogs = collect();
+        try {
+            $relatedBlogs = Blog::where('slug', '!=', $slug)
+                ->where('is_active', true)
+                ->orderBy('sort_order', 'asc')
+                ->take(3)
+                ->get();
+        } catch (\Throwable $e) {
+            $relatedBlogs = collect();
+        }
+
+        if ($relatedBlogs->isEmpty()) {
+            $relatedBlogs = collect(self::getDefaultCatalog())
+                ->filter(fn ($item) => $item['slug'] !== $slug)
+                ->take(3)
+                ->map(function ($item) {
+                    $b = new Blog();
+                    foreach ($item as $k => $v) {
+                        $b->{$k} = $v;
+                    }
+                    return $b;
+                });
+        }
+
+        return view('blogs.show', compact('blog', 'relatedBlogs'));
     }
 }

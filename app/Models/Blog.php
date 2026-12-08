@@ -12,8 +12,15 @@ class Blog extends Model
     protected $fillable = [
         'title',
         'slug',
+        'seo_title',
+        'meta_description',
+        'focus_keyword',
+        'secondary_keywords',
         'description',
         'image',
+        'featured_image_alt',
+        'author_name',
+        'canonical_url',
         'sort_order',
         'is_active',
     ];

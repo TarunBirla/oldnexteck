@@ -2,48 +2,36 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ Str::limit($blog->title, 55, '') }} | Nexteck London</title>
-    <meta name="description" content="{{ Str::limit(strip_tags($blog->description), 155) }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url('/blogs/' . $blog->slug) }}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ url('/blogs/' . $blog->slug) }}">
-    <meta property="og:title" content="{{ $blog->title }} — Nexteck Insights">
-    <meta property="og:description" content="{{ Str::limit(strip_tags($blog->description), 160) }}">
-    @if($blog->image)
-        <meta property="og:image" content="{{ asset($blog->image) }}">
-    @endif
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $blog->title }} — Nexteck Insights">
-    <meta name="twitter:description" content="{{ Str::limit(strip_tags($blog->description), 160) }}">
-
-    <!-- Schema.org Article Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "{{ addslashes($blog->title) }}",
-      "description": "{{ addslashes(Str::limit(strip_tags($blog->description), 160)) }}",
-      "datePublished": "{{ $blog->created_at ? $blog->created_at->toIso8601String() : now()->toIso8601String() }}",
-      "author": {
-        "@type": "Organization",
-        "name": "Nexteck Advisory Team",
-        "jobTitle": "Enterprise Solutions & Architecture"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Nexteck Consulting Ltd",
-        "url": "{{ url('/') }}"
-      }
-    }
-    </script>
+    @php
+        $blogUrl = !empty($blog->canonical_url) ? $blog->canonical_url : \App\Services\SeoService::canonicalUrl('/blogs/' . $blog->slug);
+        $blogDesc = !empty($blog->meta_description) ? $blog->meta_description : \App\Services\SeoService::clampText((string) $blog->description, 155);
+        $blogTitle = !empty($blog->seo_title) ? $blog->seo_title : (\App\Services\SeoService::clampText((string) $blog->title, 48) . ' | Nexteck');
+        $blogImg = !empty($blog->image) ? \App\Services\SeoService::resolveAssetUrl($blog->image) : \App\Services\SeoService::resolveAssetUrl();
+        $seo = \App\Services\SeoService::resolve('blog:' . $blog->slug, [
+            'title' => $blogTitle,
+            'description' => $blogDesc,
+            'focus_keyword' => $blog->focus_keyword ?? '',
+            'secondary_keywords' => $blog->secondary_keywords ?? '',
+            'canonical' => $blogUrl,
+            'og_type' => 'article',
+            'og_title' => $blog->title . ' — Nexteck Insights',
+            'og_description' => $blogDesc,
+            'og_image' => $blogImg,
+            'schema_type' => 'BlogPosting',
+        ]);
+        $breadcrumbs = [
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Insights', 'url' => '/blogs'],
+            ['name' => Str::limit($blog->title, 45), 'url' => '/blogs/' . $blog->slug],
+        ];
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::blogPostingSchema($blog, $blogUrl, $blogImg, $blogDesc),
+            \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,13 +248,7 @@
     <header class="blog-hero">
         <div class="wp-wrap">
             <div class="blog-hero-in">
-                <nav class="breadcrumbs" aria-label="Breadcrumb">
-                    <a href="{{ route('home') }}">Home</a>
-                    <span aria-hidden="true">&rsaquo;</span>
-                    <a href="{{ route('blogs.index') }}">Insights</a>
-                    <span aria-hidden="true">&rsaquo;</span>
-                    <span style="color:#94A3B8;">{{ Str::limit($blog->title, 40) }}</span>
-                </nav>
+                <x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" />
 
                 <span class="wp-badge wp-badge-blue" style="margin-bottom:1rem;">Executive Whitepaper</span>
                 <h1>{{ $blog->title }}</h1>
@@ -276,8 +258,8 @@
                         <i class="fa-solid fa-user-tie"></i>
                     </div>
                     <div class="author-info">
-                        <b>Nexteck Architecture &amp; Advisory Team</b>
-                        <span>Principal Technology Consultants &nbsp;·&nbsp; <i class="fa-regular fa-calendar-days" style="margin-right:4px; color:#38BDF8;"></i>Published {{ $blog->created_at ? $blog->created_at->format('F d, Y') : 'Recently' }}</span>
+                        <b>{{ $blog->author_name ?? 'Nexteck Architecture & Advisory Team' }}</b>
+                        <span>Principal Technology Consultants &nbsp;·&nbsp; <i class="fa-regular fa-calendar-days" style="margin-right:4px; color:#38BDF8;"></i>Published {{ $blog->created_at ? $blog->created_at->format('F d, Y') : 'Recently' }} @if($blog->updated_at && $blog->updated_at->ne($blog->created_at)) &bull; Updated {{ $blog->updated_at->format('F d, Y') }} @endif</span>
                     </div>
                 </div>
             </div>
@@ -299,17 +281,38 @@
             @endphp
 
             @if($imageUrl)
-                <img class="blog-cover" src="{{ $imageUrl }}" alt="{{ $blog->title }}">
+                <img class="blog-cover" src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" width="820" height="440" loading="eager" decoding="async">
             @endif
 
             <div class="blog-body">
                 {!! $blog->rendered_content !!}
             </div>
 
+            <!-- Related Services & Articles -->
+            <section style="margin-top:2.75rem; padding:1.75rem; background:#F8FAFC; border:1px solid var(--wp-border); border-radius:var(--wp-radius-md);">
+                <h2 style="font-size:1.25rem; color:var(--wp-navy-900); margin-bottom:0.85rem;">Related Services &amp; Further Reading</h2>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.25rem;">
+                    <a href="{{ route('services.show', 'custom-software-development') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Custom Software Development</a>
+                    <a href="{{ route('services.show', 'ai-development') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">AI Development &amp; Integration</a>
+                    <a href="{{ route('services.show', 'business-automation') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Business Process Automation</a>
+                    <a href="{{ route('services.show', 'it-consulting') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">IT Consulting &amp; Strategy</a>
+                </div>
+                @if(isset($relatedBlogs) && $relatedBlogs->count() > 0)
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+                        @foreach($relatedBlogs as $relBlog)
+                            <a href="{{ route('blogs.show', $relBlog->slug) }}" style="display:block; padding:1rem; background:#FFFFFF; border:1px solid var(--wp-border); border-radius:10px; text-decoration:none; color:var(--wp-navy-900);">
+                                <div style="font-weight:700; font-size:0.92rem; line-height:1.4; margin-bottom:0.35rem;">{{ Str::limit($relBlog->title, 65) }}</div>
+                                <span style="font-size:0.8rem; color:var(--wp-blue); font-weight:600;">Read Article &rarr;</span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+
             <!-- Conversion Consultation Banner -->
             <div class="cta-banner">
                 <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> Next Steps</span>
-                <h3>Ready to Audit Your Business &amp; AI Readiness?</h3>
+                <h2 style="color:#FFFFFF;">Ready to Audit Your Business &amp; AI Readiness?</h2>
                 <p>Book a free 45-minute live strategy consultation with our Principal Solutions Architect to review your systems and uncover practical automation gains.</p>
                 <a href="{{ route('landing') }}#book" class="btn-wp btn-wp-primary btn-wp-lg" style="background:#38BDF8; color:#001B3A !important; font-weight:800;">
                     Book Your Free Strategy Call <i class="fa-solid fa-arrow-right arrow-icon" style="margin-left:6px;"></i>

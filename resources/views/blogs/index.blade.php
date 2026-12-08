@@ -2,24 +2,45 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise IT Strategy, AI &amp; Software Insights | Nexteck London</title>
-    <meta name="description" content="Expert insights and executive whitepapers on bespoke software architecture, AI readiness, workflow automation, and enterprise scaling by Nexteck London.">
-    <meta name="keywords" content="Software Development Blog London, Custom Software Insights UK, AI Readiness SMEs, Web Development London, Nexteck Insights">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url('/blogs') }}">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Nexteck">
-    <meta property="og:title" content="Enterprise IT Strategy, AI &amp; Software Insights | Nexteck London">
-    <meta property="og:description" content="Expert insights on bespoke software development, AI readiness, workflow automation, and SME growth by Nexteck London.">
-    <meta property="og:url" content="{{ url('/blogs') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Enterprise IT Strategy, AI &amp; Software Insights | Nexteck London">
-    <meta name="twitter:description" content="Expert insights on bespoke software development, AI readiness, workflow automation, and SME growth by Nexteck London.">
+    @php
+        $currentPage = method_exists($blogs, 'currentPage') ? $blogs->currentPage() : 1;
+        $canonicalPath = $currentPage > 1 ? '/blogs?page=' . $currentPage : '/blogs';
+        $seo = \App\Services\SeoService::resolve('blogs.index', [
+            'title' => ($currentPage > 1 ? "Insights & Blogs (Page {$currentPage}) | " : 'Software, AI & IT Strategy Insights | ') . 'Nexteck',
+            'description' => 'Executive insights on custom software development, AI integration, workflow automation, ERP/CRM architecture, and SME IT strategy by Nexteck.',
+            'focus_keyword' => 'Enterprise Software Development',
+            'secondary_keywords' => 'Custom Software Insights UK, AI Integration for SMEs, Business Process Automation, Legacy Software Modernisation',
+            'canonical' => \App\Services\SeoService::canonicalUrl($canonicalPath),
+            'hreflang' => true,
+        ]);
+        $breadcrumbs = [
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Insights', 'url' => '/blogs'],
+        ];
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'Blog',
+                'name' => 'Nexteck Insights — Enterprise Software & AI Strategy',
+                'url' => \App\Services\SeoService::canonicalUrl('/blogs'),
+                'description' => $seo['description'],
+                'publisher' => [
+                    '@type' => 'Organization',
+                    'name' => 'Nexteck Consulting Ltd',
+                    'url' => \App\Services\SeoService::canonicalUrl('/'),
+                ],
+            ],
+            \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
+    @if(method_exists($blogs, 'previousPageUrl') && $blogs->previousPageUrl())
+        <link rel="prev" href="{{ $blogs->previousPageUrl() }}">
+    @endif
+    @if(method_exists($blogs, 'nextPageUrl') && $blogs->nextPageUrl())
+        <link rel="next" href="{{ $blogs->nextPageUrl() }}">
+    @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,20 +48,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "Nexteck Insights — Enterprise Software & AI Strategy London",
-      "url": "{{ url('/blogs') }}",
-      "description": "Executive articles on custom software development, web applications, IT strategy, and AI automation for SMEs in London and the UK.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Nexteck — Software Development Company London",
-        "url": "{{ url('/') }}"
-      }
-    }
-    </script>
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         .blogs-hero {
@@ -236,6 +244,7 @@
     <!-- ================= HERO ================= -->
     <section class="blogs-hero">
         <div class="wp-wrap">
+            <div style="display:flex; justify-content:center;"><x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" /></div>
             <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> Enterprise Thought Leadership</span>
             <h1>Insights, Strategy &amp; AI Roadmaps</h1>
             <p>Practical frameworks on custom software architecture, AI readiness, workflow automation, and enterprise scaling for UK business leaders.</p>
@@ -267,7 +276,7 @@
 
                         <article class="blog-card rv" data-spectrum="{{ $accent }}">
                             <div class="blog-img-wrap">
-                                <img src="{{ $imageUrl }}" alt="{{ $blog->title }}" class="blog-img" loading="lazy">
+                                <img src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" class="blog-img" width="640" height="360" loading="lazy" decoding="async">
                             </div>
                             <div class="blog-content">
                                 <div class="blog-meta-bar">
