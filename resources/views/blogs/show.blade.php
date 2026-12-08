@@ -272,8 +272,8 @@
             @php
                 $imageUrl = null;
                 if (!empty($blog->image)) {
-                    if (str_starts_with($blog->image, 'http') || str_starts_with($blog->image, 'images/')) {
-                        $imageUrl = asset($blog->image);
+                    if (preg_match('/^images\/([0-3])\.jpg$/i', $blog->image, $m)) {
+                        $imageUrl = asset('images/blog-' . $m[1] . '-lg.webp');
                     } else {
                         $imageUrl = asset($blog->image);
                     }
@@ -281,7 +281,7 @@
             @endphp
 
             @if($imageUrl)
-                <img class="blog-cover" src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" width="820" height="440" loading="eager" decoding="async">
+                <img class="blog-cover" src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" width="760" height="428" loading="eager" decoding="async">
             @endif
 
             <div class="blog-body">

@@ -10,8 +10,8 @@
             ['q' => 'Can Nexteck integrate legacy software with SAP, Oracle, Salesforce, or Microsoft 365?', 'a' => 'Yes. We engineer resilient REST and webhook integration pipelines connecting legacy systems, ERPs, CRMs, cloud warehouses, and BI reporting platforms without operational downtime.'],
         ];
         $seo = \App\Services\SeoService::resolve('home', [
-            'title' => 'Custom Software & AI Strategy Company UK | Nexteck',
-            'description' => 'Nexteck is a UK software development & IT consulting company delivering custom software, AI automation, ERP/CRM integration, and strategy audits.',
+            'title' => 'Custom Software & AI Strategy UK | Nexteck',
+            'description' => 'Nexteck builds custom software, AI automation, ERP/CRM integrations & IT strategy audits for UK, US & UAE enterprises.',
             'focus_keyword' => 'Custom Software Development Company UK',
             'secondary_keywords' => 'Software Development Company UK, AI Development Company UK, Business Automation Services UK, IT Consulting Company UK, Enterprise Software Development',
             'canonical' => \App\Services\SeoService::canonicalUrl('/'),
@@ -1108,6 +1108,7 @@
         .wp-mosaic-tile-blue {
             background: #2E5BFF;
         }
+        .wp-mosaic-tile h3,
         .wp-mosaic-tile h4 {
             font-family: var(--wp-font-display);
             font-size: 1.15rem;
@@ -1316,6 +1317,7 @@
             margin-bottom: 0.75rem;
             display: block;
         }
+        .wp-road-card-nature-content h3,
         .wp-road-card-nature-content h4 {
             font-family: var(--wp-font-display);
             font-size: 1.55rem;
@@ -2052,7 +2054,7 @@
 
                     <h1>
                         Everyone's talking about <em>AI</em>.<br class="wp-hero-br">
-                        Is your business running on <span class="wp-rotator-wrap"><span class="wp-rotator-text" id="heroRotator">the right technology?</span></span>
+                        Are you running <span class="wp-rotator-wrap"><span class="wp-rotator-text" id="heroRotator">the right technology?</span></span>
                     </h1>
 
                     <p class="wp-hero-lead">
@@ -2182,7 +2184,7 @@
                 <!-- Card 01 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Manual processes eating your week" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Manual processes eating your week" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">01</span>
                     </div>
@@ -2205,7 +2207,7 @@
                 <!-- Card 02 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Disconnected systems and silos" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Disconnected systems and silos" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">02</span>
                     </div>
@@ -2228,7 +2230,7 @@
                 <!-- Card 03 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Operations that will not scale" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Operations that will not scale" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">03</span>
                     </div>
@@ -2251,7 +2253,7 @@
                 <!-- Card 04 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Repetitive administrative load" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Repetitive administrative load" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">04</span>
                     </div>
@@ -2274,7 +2276,7 @@
                 <!-- Card 05 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="AI uncertainty and fatigue" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="AI uncertainty and fatigue" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">05</span>
                     </div>
@@ -2297,7 +2299,7 @@
                 <!-- Card 06 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Outdated technology debt" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Outdated technology debt" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">06</span>
                     </div>
@@ -2320,7 +2322,7 @@
                 <!-- Card 07 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Software that does not talk" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Software that does not talk" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">07</span>
                     </div>
@@ -2343,7 +2345,7 @@
                 <!-- Card 08 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Tools limiting your business model" width="520" height="300" loading="lazy" decoding="async">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=300&h=250&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=300&h=250&q=75&fm=webp 300w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=480&h=400&q=75&fm=webp 480w" sizes="(max-width: 640px) 100vw, 240px" alt="Tools limiting your business model" width="300" height="250" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">08</span>
                     </div>
@@ -2491,14 +2493,14 @@
             <div class="wp-road-mosaic-grid rv">
                 <!-- Row 1: Block 1 (Image: Hex Open Data) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Open Data and Cloud Infrastructure" width="520" height="360" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=340&h=280&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=340&h=280&q=75&fm=webp 340w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=520&h=428&q=75&fm=webp 520w" sizes="(max-width: 768px) 100vw, 320px" alt="Open Data and Cloud Infrastructure" width="340" height="280" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Open Data &amp; Systems</span>
                 </div>
 
                 <!-- Row 1: Block 2 (Solid Teal: Unstructured Data) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-teal">
                     <div>
-                        <h4>From Unstructured Data to Trusted Knowledge: The Foundation for Enterprise AI</h4>
+                        <h3>From Unstructured Data to Trusted Knowledge: The Foundation for Enterprise AI</h3>
                         <p>Unifying fragmented ERP exports, client files, and manual spreadsheets into a reliable, single source of boardroom truth.</p>
                     </div>
                     <a href="{{ route('blogs.index') }}" class="wp-mosaic-tile-link">
@@ -2508,14 +2510,14 @@
 
                 <!-- Row 1: Block 3 (Image: Neural Cloud Network) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Industry Cloud Neural Network" width="520" height="360" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=340&h=280&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=340&h=280&q=75&fm=webp 340w, https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=520&h=428&q=75&fm=webp 520w" sizes="(max-width: 768px) 100vw, 320px" alt="Industry Cloud Neural Network" width="340" height="280" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Cloud Infrastructure</span>
                 </div>
 
                 <!-- Row 1: Block 4 (Solid Emerald: Industry Clouds) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-emerald">
                     <div>
-                        <h4>Why the Next Wave of Enterprise Strategy is Industry Clouds</h4>
+                        <h3>Why the Next Wave of Enterprise Strategy is Industry Clouds</h3>
                         <p>Deploying composable cloud architectures tailored to specific sector compliance, security, and supply chain telemetry.</p>
                     </div>
                     <a href="{{ route('services.show', 'custom-software-development') }}" class="wp-mosaic-tile-link">
@@ -2526,7 +2528,7 @@
                 <!-- Row 2: Block 5 (Solid Mint: Change Management) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-mint">
                     <div>
-                        <h4>Organizational Change Management and AI Adoption: Choosing the Right Partner</h4>
+                        <h3>Organizational Change Management and AI Adoption: Choosing the Right Partner</h3>
                         <p>Transforming enterprise culture with clear delegation matrices, step-by-step SOPs, and internal leadership enablement.</p>
                     </div>
                     <a href="{{ route('services.show', 'ai-development') }}" class="wp-mosaic-tile-link">
@@ -2536,14 +2538,14 @@
 
                 <!-- Row 2: Block 6 (Image: Boardroom Collaboration) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Executive Strategy Alignment" width="520" height="360" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=340&h=280&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=340&h=280&q=75&fm=webp 340w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=520&h=428&q=75&fm=webp 520w" sizes="(max-width: 768px) 100vw, 320px" alt="Executive Strategy Alignment" width="340" height="280" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Executive Alignment</span>
                 </div>
 
                 <!-- Row 2: Block 7 (Solid Royal Blue: Quantum-Enhanced ML) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-blue">
                     <div>
-                        <h4>Rethinking Fraud Detection &amp; Risk Beyond Classical Models with Machine Learning</h4>
+                        <h3>Rethinking Fraud Detection &amp; Risk Beyond Classical Models with Machine Learning</h3>
                         <p>Implementing real-time transaction monitoring and anomaly detection to safeguard margins and reduce operational leakage.</p>
                     </div>
                     <a href="{{ route('cybersecurity.index') }}" class="wp-mosaic-tile-link">
@@ -2553,7 +2555,7 @@
 
                 <!-- Row 2: Block 8 (Image: 3D Purple Wave Mesh) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Future-Proof Continuum Architecture" width="520" height="360" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=340&h=280&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=340&h=280&q=75&fm=webp 340w, https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=520&h=428&q=75&fm=webp 520w" sizes="(max-width: 768px) 100vw, 320px" alt="Future-Proof Continuum Architecture" width="340" height="280" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Continuous Scalability</span>
                 </div>
             </div>
@@ -2608,7 +2610,7 @@
                     <div class="wp-road-card-nature-overlay"></div>
                     <div class="wp-road-card-nature-content">
                         <span class="wp-nature-tag">Long-Term Resilience</span>
-                        <h4>Sustainable Architecture 2026&ndash;2030: Built to Outlast Tech Hype</h4>
+                        <h3>Sustainable Architecture 2026&ndash;2030: Built to Outlast Tech Hype</h3>
                         <p>We build independent, self-sufficient software architectures that your in-house team owns and manages &mdash; eliminating expensive recurring retainer lock-in.</p>
                         <a href="{{ route('landing') }}#book" class="wp-nature-link">
                             Explore Strategy Consultation <i class="fa-solid fa-arrow-right"></i>
@@ -2635,13 +2637,17 @@
                     @php
                         $rawIndImg = $ind->image ?? 'images/A3.png';
                         $webpCandidate = preg_replace('/\.png$/i', '.webp', $rawIndImg);
+                        $lgCandidate = preg_replace('/\.png$/i', '-lg.webp', $rawIndImg);
                         $indImgSrc = (!empty($webpCandidate) && file_exists(public_path($webpCandidate)))
                             ? asset($webpCandidate)
                             : ($ind->image_url ?? asset($rawIndImg));
+                        $indImgLg = (!empty($lgCandidate) && file_exists(public_path($lgCandidate)))
+                            ? asset($lgCandidate)
+                            : $indImgSrc;
                     @endphp
                     <article class="wp-ind-card rv">
                         <div class="wp-ind-img-wrap">
-                            <img src="{{ $indImgSrc }}" alt="{{ $ind->title }} software and automation solutions" width="720" height="405" loading="lazy" decoding="async">
+                            <img src="{{ $indImgSrc }}" srcset="{{ $indImgSrc }} 400w, {{ $indImgLg }} 760w" sizes="(max-width: 768px) 100vw, 360px" alt="{{ $ind->title }} software and automation solutions" width="400" height="225" loading="lazy" decoding="async">
                         </div>
                         <div class="wp-ind-body">
                             <span class="wp-badge wp-badge-blue" style="align-self:flex-start;">{{ $ind->title }}</span>
@@ -3053,7 +3059,7 @@
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Enterprise AI Operating Model Data Stream" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="Enterprise AI Operating Model Data Stream" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-brand">NEXTECK<b>•AI</b></span>
                         <span class="wp-mosaic-sublabel">C-Suite Intelligence</span>
@@ -3064,7 +3070,7 @@
             <!-- Row 2: Item 2 (Image Left, Text Right) - From Image 2 & 4 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Global Trade and Container Logistics Vessel" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="Global Trade and Container Logistics Vessel" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-ship" style="margin-right:5px;"></i> Maritime &amp; Global Trade</span>
                     </div>
@@ -3090,7 +3096,7 @@
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="High-Bay Automated Logistics Warehouse" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="High-Bay Automated Logistics Warehouse" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-boxes-stacked" style="margin-right:5px;"></i> Autonomous Warehousing</span>
                     </div>
@@ -3100,7 +3106,7 @@
             <!-- Row 4: Item 4 (Image Left, Text Right) - From Image 3 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Consumer Goods and Retail Technology Intelligence" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="Consumer Goods and Retail Technology Intelligence" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-store" style="margin-right:5px;"></i> Omnichannel &amp; Retail</span>
                     </div>
@@ -3126,7 +3132,7 @@
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Enterprise Leadership and Change Management Workshop" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="Enterprise Leadership and Change Management Workshop" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-users-gear" style="margin-right:5px;"></i> People &amp; Culture</span>
                     </div>
@@ -3136,7 +3142,7 @@
             <!-- Row 6: Item 6 (Image Left, Text Right) - From Image 5 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="UK and International Transport Hub Operations" width="760" height="500" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=640&h=420&q=75&fm=webp" srcset="https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=640&h=420&q=75&fm=webp 640w, https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=900&h=590&q=75&fm=webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="UK and International Transport Hub Operations" width="640" height="420" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-plane-departure" style="margin-right:5px;"></i> Infrastructure &amp; Rail</span>
                     </div>

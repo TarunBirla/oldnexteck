@@ -6,8 +6,8 @@ return [
     'canonical_base' => rtrim(env('SEO_CANONICAL_BASE', 'https://www.thenexteck.com'), '/'),
 
     'defaults' => [
-        'title' => 'Custom Software & AI Strategy Company UK | Nexteck',
-        'description' => 'Nexteck is a UK software development & IT consulting company delivering custom software, AI automation, ERP/CRM integration, and strategy audits.',
+        'title' => 'Custom Software & AI Strategy UK | Nexteck',
+        'description' => 'Nexteck builds custom software, AI automation, ERP/CRM integrations & IT strategy audits for UK, US & UAE enterprises.',
         'focus_keyword' => 'Custom Software Development Company UK',
         'secondary_keywords' => 'Software Development Company UK, Enterprise Software Solutions, AI Development Company UK, IT Consulting Company UK',
         'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',

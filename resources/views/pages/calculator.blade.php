@@ -5,7 +5,7 @@
     @php
         $seo = \App\Services\SeoService::resolve('calculator', [
             'title' => 'Automation Savings & ROI Calculator | Nexteck UK',
-            'description' => 'Calculate your return on business process automation and software integration. Estimate weekly hours returned and annual labour cost savings.',
+            'description' => 'Calculate ROI on business process automation and software integration. Estimate weekly hours returned and annual labour savings.',
             'focus_keyword' => 'Automation ROI Calculator',
             'secondary_keywords' => 'Business Process Automation ROI, Workflow Automation Savings UK',
             'canonical' => \App\Services\SeoService::canonicalUrl('/calculator'),

@@ -56,13 +56,37 @@ class SeoImplementationTest extends TestCase
 
             $html = $response->getContent();
 
-            // Exactly 1 <title>, 1 meta description, 1 canonical, og:image, H1, JSON-LD
-            $this->assertEquals(1, preg_match_all('/<title\b[^>]*>.*?<\/title>/is', $html), "Expected single <title> on {$uri}");
-            $this->assertEquals(1, preg_match_all('/<meta\s+name=["\']description["\']/i', $html), "Expected single meta description on {$uri}");
+            // Exactly 1 <title> (<= 55 chars), 1 meta description (<= 140 chars), 1 canonical, og:image, H1, JSON-LD
+            $this->assertEquals(1, preg_match_all('/<title\b[^>]*>(.*?)<\/title>/is', $html, $tMatch), "Expected single <title> on {$uri}");
+            $this->assertLessThanOrEqual(55, mb_strlen(html_entity_decode(trim($tMatch[1][0] ?? ''))), "Title too long on {$uri}");
+
+            $this->assertEquals(1, preg_match_all('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']/is', $html, $dMatch), "Expected single meta description on {$uri}");
+            $this->assertLessThanOrEqual(140, mb_strlen(html_entity_decode(trim($dMatch[1][0] ?? ''))), "Description too long on {$uri}");
+
             $this->assertEquals(1, preg_match_all('/<link\s+rel=["\']canonical["\']/i', $html), "Expected single canonical tag on {$uri}");
             $this->assertStringContainsString('property="og:image"', $html, "Missing og:image on {$uri}");
             $this->assertEquals(1, preg_match_all('/<h1\b/i', $html), "Expected single <h1> on {$uri}");
             $this->assertStringContainsString('application/ld+json', $html, "Missing JSON-LD on {$uri}");
+
+            // Zero heading skips across every public route
+            preg_match_all('/<(h[1-6])\b[^>]*>/i', $html, $hmRoute);
+            $prevH = 0;
+            foreach ($hmRoute[1] as $hTag) {
+                $lvl = (int) substr($hTag, 1);
+                if ($prevH > 0) {
+                    $this->assertLessThanOrEqual($prevH + 1, $lvl, "Heading hierarchy skipped from H{$prevH} to H{$lvl} on {$uri}");
+                }
+                $prevH = $lvl;
+            }
+
+            // Every image on every public route has width, height, and alt
+            if (preg_match_all('/<img\s+([^>]+)>/i', $html, $imRoute)) {
+                foreach ($imRoute[1] as $attrs) {
+                    $this->assertMatchesRegularExpression('/\bwidth\s*=/i', $attrs, "Image missing width on {$uri}");
+                    $this->assertMatchesRegularExpression('/\bheight\s*=/i', $attrs, "Image missing height on {$uri}");
+                    $this->assertMatchesRegularExpression('/\balt\s*=/i', $attrs, "Image missing alt on {$uri}");
+                }
+            }
 
             // Ensure all JSON-LD blocks decode as valid JSON
             preg_match_all('/<script\s+type=["\']application\/ld\+json["\'][^>]*>(.*?)<\/script>/is', $html, $ldMatches);

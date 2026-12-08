@@ -2,12 +2,12 @@
 
 @php
     $resolved = !empty($seo['og_site_name']) ? $seo : \App\Services\SeoService::resolve($seo['route_key'] ?? 'default', $seo);
-    $title = \App\Services\SeoService::clampText((string) ($resolved['title'] ?? config('seo.defaults.title')), 60);
-    $description = \App\Services\SeoService::clampText((string) ($resolved['description'] ?? config('seo.defaults.description')), 155);
-    $ogTitle = \App\Services\SeoService::clampText((string) ($resolved['og_title'] ?? $title), 70);
-    $ogDescription = \App\Services\SeoService::clampText((string) ($resolved['og_description'] ?? $description), 160);
-    $twitterTitle = \App\Services\SeoService::clampText((string) ($resolved['twitter_title'] ?? $ogTitle), 70);
-    $twitterDescription = \App\Services\SeoService::clampText((string) ($resolved['twitter_description'] ?? $ogDescription), 160);
+    $title = \App\Services\SeoService::clampText((string) ($resolved['title'] ?? config('seo.defaults.title')), 55);
+    $description = \App\Services\SeoService::clampText((string) ($resolved['description'] ?? config('seo.defaults.description')), 138);
+    $ogTitle = \App\Services\SeoService::clampText((string) ($resolved['og_title'] ?? $title), 65);
+    $ogDescription = \App\Services\SeoService::clampText((string) ($resolved['og_description'] ?? $description), 145);
+    $twitterTitle = \App\Services\SeoService::clampText((string) ($resolved['twitter_title'] ?? $ogTitle), 65);
+    $twitterDescription = \App\Services\SeoService::clampText((string) ($resolved['twitter_description'] ?? $ogDescription), 145);
     $canonical = $resolved['canonical'] ?? \App\Services\SeoService::canonicalUrl();
     $robots = $resolved['robots'] ?? config('seo.defaults.robots');
     $ogImage = $resolved['og_image'] ?? \App\Services\SeoService::resolveAssetUrl();

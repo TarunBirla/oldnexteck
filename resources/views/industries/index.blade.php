@@ -7,7 +7,7 @@
         $canonicalPath = $currentPage > 1 ? '/industries?page=' . $currentPage : '/industries';
         $seo = \App\Services\SeoService::resolve('industries.index', [
             'title' => ($currentPage > 1 ? "Industries (Page {$currentPage}) | " : 'Industries & Engineering Supply | ') . 'Nexteck UK',
-            'description' => 'Explore Nexteck software, AI automation, and engineering supply solutions across Financial Services, Healthcare, Manufacturing, Retail & Logistics.',
+            'description' => 'Explore Nexteck software, AI automation, and engineering supply across Finance, Healthcare, Manufacturing, Retail & Logistics.',
             'focus_keyword' => 'Enterprise Software Solutions',
             'secondary_keywords' => 'Banking Software UK, Manufacturing ERP Solutions, Logistics Supply Chain Software, Industrial Sourcing UK',
             'canonical' => \App\Services\SeoService::canonicalUrl($canonicalPath),
@@ -228,11 +228,12 @@
                         $tagline = is_object($ind) ? $ind->tagline : $ind['tagline'];
                         $shortDesc = is_object($ind) ? $ind->short_desc : $ind['short_desc'];
                         $image = is_object($ind) ? ($ind->image_url ?? asset($ind->image ?? 'images/A3.webp')) : (isset($ind['image_url']) ? $ind['image_url'] : asset($ind['image'] ?? 'images/A3.webp'));
+                        $image = preg_replace('/auto=format&fit=crop&w=\d+(&q=\d+)?/i', 'auto=format&fit=crop&w=400&h=225&q=75&fm=webp', $image);
                     @endphp
 
                     <article class="ind-card rv" data-spectrum="{{ $accent }}">
                         <div class="ind-img-wrap">
-                            <img src="{{ $image }}" alt="{{ $title }} software and engineering solutions" class="ind-img" width="720" height="405" loading="lazy" decoding="async">
+                            <img src="{{ $image }}" alt="{{ $title }} software and engineering solutions" class="ind-img" width="400" height="225" loading="lazy" decoding="async">
                         </div>
                         <div class="ind-body">
                             <span class="wp-badge wp-badge-{{ $accent }}" style="align-self:flex-start;">{{ $title }}</span>

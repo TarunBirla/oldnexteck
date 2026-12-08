@@ -7,7 +7,7 @@
         $canonicalPath = $currentPage > 1 ? '/blogs?page=' . $currentPage : '/blogs';
         $seo = \App\Services\SeoService::resolve('blogs.index', [
             'title' => ($currentPage > 1 ? "Insights & Blogs (Page {$currentPage}) | " : 'Software, AI & IT Strategy Insights | ') . 'Nexteck',
-            'description' => 'Executive insights on custom software development, AI integration, workflow automation, ERP/CRM architecture, and SME IT strategy by Nexteck.',
+            'description' => 'Executive insights on custom software, AI integration, workflow automation, ERP/CRM architecture, and SME IT strategy.',
             'focus_keyword' => 'Enterprise Software Development',
             'secondary_keywords' => 'Custom Software Insights UK, AI Integration for SMEs, Business Process Automation, Legacy Software Modernisation',
             'canonical' => \App\Services\SeoService::canonicalUrl($canonicalPath),
@@ -263,20 +263,20 @@
                             
                             $imageUrl = null;
                             if (!empty($blog->image)) {
-                                if (str_starts_with($blog->image, 'http') || str_starts_with($blog->image, 'images/')) {
-                                    $imageUrl = asset($blog->image);
+                                if (preg_match('/^images\/([0-3])\.jpg$/i', $blog->image, $m)) {
+                                    $imageUrl = asset('images/blog-' . $m[1] . '.webp');
                                 } else {
                                     $imageUrl = asset($blog->image);
                                 }
                             } else {
-                                $fallbacks = ['images/0.jpg', 'images/1.jpg', 'images/2.jpg', 'images/3.jpg', 'images/A3.png', 'images/A4.png'];
+                                $fallbacks = ['images/blog-0.webp', 'images/blog-1.webp', 'images/blog-2.webp', 'images/blog-3.webp', 'images/A3.webp', 'images/A4.webp'];
                                 $imageUrl = asset($fallbacks[$index % count($fallbacks)]);
                             }
                         @endphp
 
                         <article class="blog-card rv" data-spectrum="{{ $accent }}">
                             <div class="blog-img-wrap">
-                                <img src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" class="blog-img" width="640" height="360" loading="lazy" decoding="async">
+                                <img src="{{ $imageUrl }}" alt="{{ $blog->featured_image_alt ?? $blog->title }}" class="blog-img" width="440" height="248" loading="lazy" decoding="async">
                             </div>
                             <div class="blog-content">
                                 <div class="blog-meta-bar">

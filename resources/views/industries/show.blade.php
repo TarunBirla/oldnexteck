@@ -249,7 +249,14 @@
     <main class="wp-wrap detail-layout">
         <!-- Left Content Area -->
         <div>
-            <img src="{{ $industryImage }}" alt="{{ $industryTitle }} software and automation solutions" class="detail-main-img" width="760" height="430" loading="eager" decoding="async">
+            @php
+                $rawIndImgPath = is_object($industry) ? ($industry->image ?? 'images/A3.png') : ($industry['image'] ?? 'images/A3.png');
+                $lgIndPath = preg_replace('/\.png$/i', '-lg.webp', $rawIndImgPath);
+                $detailIndImg = (!empty($lgIndPath) && file_exists(public_path($lgIndPath)))
+                    ? asset($lgIndPath)
+                    : preg_replace('/auto=format&fit=crop&w=\d+(&q=\d+)?/i', 'auto=format&fit=crop&w=760&h=428&q=75&fm=webp', $industryImage);
+            @endphp
+            <img src="{{ $detailIndImg }}" alt="{{ $industryTitle }} software and automation solutions" class="detail-main-img" width="760" height="428" loading="eager" decoding="async">
 
             <h2 class="detail-section-title">Technical Capabilities &amp; Supply Scope</h2>
             

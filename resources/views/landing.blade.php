@@ -1722,7 +1722,7 @@
                         "We were paying for six disconnected tools and using none of them properly. The audit showed us three did the job of six — and the integrations paid for the whole engagement in nine weeks."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/0.jpg') }}" alt="Manufacturing Leader" width="56" height="56" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/avatar-0.webp') }}" alt="Manufacturing Leader" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Operations Director</b>
                             <span>50-person precision manufacturing firm · Midlands</span>
@@ -1735,7 +1735,7 @@
                         "I stopped being the bottleneck. SOPs, delegation, automation — my week went from firefighting to actually leading business development. First true holiday in three years."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/1.jpg') }}" alt="E-Commerce Founder" width="56" height="56" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/avatar-1.webp') }}" alt="E-Commerce Founder" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Founder &amp; CEO</b>
                             <span>E-commerce brand · 11–50 staff · London</span>
@@ -1748,7 +1748,7 @@
                         "We'd been pitched AI multiple times by vendors. Nexteck was the first to objectively score where it genuinely helped and where it was unproven hype. We delivered phase one with zero AI — and it was exactly right."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/2.jpg') }}" alt="Financial Services Managing Partner" width="56" height="56" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/avatar-2.webp') }}" alt="Financial Services Managing Partner" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Managing Partner</b>
                             <span>Financial services consultancy · UK</span>
@@ -2161,7 +2161,7 @@
 
     <!-- Floating Toast Notification -->
     <div class="toast" id="toast">
-        <img id="toastImg" src="{{ asset('images/0.jpg') }}" alt="Client Consultation" width="44" height="44" loading="lazy" decoding="async">
+        <img id="toastImg" src="{{ asset('images/avatar-0.webp') }}" alt="Client Consultation" width="44" height="44" loading="lazy" decoding="async">
         <div>
             <b id="toastName">A founder just requested a call</b>
             <span id="toastMeta">E-commerce · London</span>

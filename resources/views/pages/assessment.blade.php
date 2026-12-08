@@ -5,7 +5,7 @@
     @php
         $seo = \App\Services\SeoService::resolve('assessment', [
             'title' => 'Business Tech Health Check & AI Assessment | Nexteck',
-            'description' => 'Take Nexteck’s 2-minute Business Technology Health Check to benchmark operational bottlenecks, system integration maturity, and AI readiness.',
+            'description' => 'Take Nexteck’s 2-minute Business Technology Health Check to benchmark operational bottlenecks and AI readiness.',
             'focus_keyword' => 'AI Readiness Assessment UK',
             'secondary_keywords' => 'IT Health Check UK, Business Technology Audit, SME AI Strategy Assessment',
             'canonical' => \App\Services\SeoService::canonicalUrl('/assessment'),

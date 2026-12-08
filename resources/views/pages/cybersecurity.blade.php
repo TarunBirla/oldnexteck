@@ -11,7 +11,7 @@
     ];
     $seo = \App\Services\SeoService::resolve('cybersecurity', [
       'title' => 'Cyber Security Consulting & Audits UK | Nexteck',
-      'description' => 'Discover cyber security blind spots with Nexteck. Practical assessments, Microsoft 365 hardening, and Cyber Essentials readiness for UK, US & UAE firms.',
+      'description' => 'Discover cyber security blind spots with Nexteck. Practical assessments, Microsoft 365 hardening, and Cyber Essentials readiness.',
       'focus_keyword' => 'Cyber Security Consulting',
       'secondary_keywords' => 'Cyber Security Assessments UK, Cyber Essentials Readiness, Vulnerability Assessments, Microsoft 365 Security Consulting',
       'canonical' => \App\Services\SeoService::canonicalUrl('/cyber-security'),
