@@ -2,18 +2,30 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy &amp; Data Security | Nexteck London</title>
-    <meta name="description" content="Privacy Policy for Nexteck Consulting Ltd. Explaining how we collect, process, and protect corporate client data and assessment inputs under UK GDPR and bilateral NDAs.">
-    <link rel="canonical" href="{{ url('/privacy-policy') }}">
+    @php
+        $seo = \App\Services\SeoService::resolve('privacy-policy', [
+            'title' => 'Privacy Policy & Data Security | Nexteck UK',
+            'description' => 'Privacy Policy for Nexteck Consulting Ltd explaining how we protect corporate client data under UK GDPR and bilateral NDAs.',
+            'focus_keyword' => 'Nexteck Privacy Policy',
+            'canonical' => \App\Services\SeoService::canonicalUrl('/privacy-policy'),
+        ]);
+        $breadcrumbs = [
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Privacy Policy', 'url' => '/privacy-policy'],
+        ];
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         .hero {
