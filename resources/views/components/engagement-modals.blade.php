@@ -985,15 +985,15 @@
 
                     <!-- Key Observations & Next Steps -->
                     <div style="background:#FAF9F6; border:1px solid #E5E7EB; border-radius:12px; padding:1.3rem; margin-bottom:1.5rem;">
-                        <h5 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--nxt-navy); margin:0 0 0.6rem 0; letter-spacing:0.05em;">
+                        <p style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--nxt-navy); margin:0 0 0.6rem 0; letter-spacing:0.05em;">
                             Strategic Observations
-                        </h5>
+                        </p>
                         <ul id="nxtResultObservations" style="padding-left:1.2rem; margin:0 0 1.2rem 0; font-size:0.88rem; color:var(--nxt-text); line-height:1.55;">
                         </ul>
 
-                        <h5 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--nxt-navy); margin:0 0 0.6rem 0; letter-spacing:0.05em;">
+                        <p style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--nxt-navy); margin:0 0 0.6rem 0; letter-spacing:0.05em;">
                             Recommended Next Steps
-                        </h5>
+                        </p>
                         <ul id="nxtResultNextSteps" style="padding-left:1.2rem; margin:0; font-size:0.88rem; color:var(--nxt-text); line-height:1.55;">
                         </ul>
                     </div>

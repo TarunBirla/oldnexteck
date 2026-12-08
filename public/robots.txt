@@ -11,6 +11,7 @@ Disallow: /setup-toolkit-table
 Disallow: /setup-analytics-table
 Disallow: /setup-industries-table
 Disallow: /setup-engagement-tables
+Disallow: /setup-seo-tables
 Disallow: /storage-link
 Disallow: /optimize-clear
 Disallow: /view-clear

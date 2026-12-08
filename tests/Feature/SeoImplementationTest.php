@@ -91,6 +91,25 @@ class SeoImplementationTest extends TestCase
         $this->assertStringContainsString('"url": "https://www.thenexteck.com/"', $html);
         $this->assertDoesNotMatchRegularExpression('/>\s*Read More\s*</i', $html);
         $this->assertDoesNotMatchRegularExpression('/>\s*Learn More\s*</i', $html);
+
+        // Verify zero heading hierarchy skips and zero images missing width/height/alt
+        preg_match_all('/<(h[1-6])\b[^>]*>/i', $html, $hm);
+        $prev = 0;
+        foreach ($hm[1] as $h) {
+            $lvl = (int) substr($h, 1);
+            if ($prev > 0) {
+                $this->assertLessThanOrEqual($prev + 1, $lvl, "Heading hierarchy skipped from H{$prev} to H{$lvl}");
+            }
+            $prev = $lvl;
+        }
+
+        preg_match_all('/<img\s+([^>]+)>/i', $html, $im);
+        $this->assertNotEmpty($im[1]);
+        foreach ($im[1] as $attrs) {
+            $this->assertMatchesRegularExpression('/\bwidth\s*=/i', $attrs, 'Image missing width attribute');
+            $this->assertMatchesRegularExpression('/\bheight\s*=/i', $attrs, 'Image missing height attribute');
+            $this->assertMatchesRegularExpression('/\balt\s*=/i', $attrs, 'Image missing alt attribute');
+        }
     }
 
     public function test_301_redirects_and_404_behavior(): void
@@ -197,5 +216,8 @@ class SeoImplementationTest extends TestCase
 
         $invalidCyber = $this->postJson('/cyber-security/audit', []);
         $invalidCyber->assertStatus(422);
+
+        $setupSeo = $this->get('/setup-seo-tables');
+        $setupSeo->assertStatus(200)->assertJson(['status' => 'success']);
     }
 }

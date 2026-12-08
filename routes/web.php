@@ -467,6 +467,66 @@ Route::get('/setup-engagement-tables', function () {
     }
 });
 
+// Live Server Route to Create/Update SEO Tables & Columns Directly
+Route::get('/setup-seo-tables', function () {
+    try {
+        $actions = [];
+
+        // 1. Create seo_metadata table if missing
+        $seoTableExisted = \Illuminate\Support\Facades\Schema::hasTable('seo_metadata');
+        \App\Models\SeoMetadata::ensureTableExists();
+        $actions['seo_metadata'] = $seoTableExisted ? 'verified (already exists)' : 'created';
+
+        // 2. Add SEO columns to blogs table if missing
+        if (\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
+            $addedCols = [];
+            \Illuminate\Support\Facades\Schema::table('blogs', function (\Illuminate\Database\Schema\Blueprint $table) use (&$addedCols) {
+                $cols = [
+                    'seo_title'          => fn () => $table->string('seo_title', 255)->nullable(),
+                    'meta_description'   => fn () => $table->text('meta_description')->nullable(),
+                    'focus_keyword'      => fn () => $table->string('focus_keyword', 255)->nullable(),
+                    'secondary_keywords' => fn () => $table->text('secondary_keywords')->nullable(),
+                    'featured_image_alt' => fn () => $table->string('featured_image_alt', 255)->nullable(),
+                    'author_name'        => fn () => $table->string('author_name', 150)->nullable(),
+                    'canonical_url'      => fn () => $table->string('canonical_url', 500)->nullable(),
+                ];
+                foreach ($cols as $name => $defineCol) {
+                    if (!\Illuminate\Support\Facades\Schema::hasColumn('blogs', $name)) {
+                        $defineCol();
+                        $addedCols[] = $name;
+                    }
+                }
+            });
+            $actions['blogs_seo_columns'] = empty($addedCols) ? 'verified (all columns exist)' : ('added: ' . implode(', ', $addedCols));
+        } else {
+            $actions['blogs_seo_columns'] = 'skipped (blogs table not found)';
+        }
+
+        // 3. Ensure industries table exists and Logistics & Supply Chain record is seeded
+        \App\Models\Industry::ensureTableExists();
+        $logistics = collect(\App\Models\Industry::getDefaultCatalog())->firstWhere('slug', 'logistics-supply-chain');
+        if ($logistics && !\App\Models\Industry::where('slug', 'logistics-supply-chain')->exists()) {
+            \App\Models\Industry::create($logistics);
+            $actions['logistics_industry'] = 'seeded';
+        } else {
+            $actions['logistics_industry'] = 'verified (already exists)';
+        }
+
+        Artisan::call('optimize:clear');
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'SEO tables, blog SEO columns, and industry catalog verified/updated successfully!',
+            'details' => $actions,
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'status'  => 'error',
+            'message' => 'Failed to setup SEO tables: ' . $e->getMessage()
+        ], 500);
+    }
+});
+
 
 
 
