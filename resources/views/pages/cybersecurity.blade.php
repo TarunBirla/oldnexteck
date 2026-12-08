@@ -1,14 +1,37 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  @include('partials.analytics')
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  @php
+    $cyberFaqs = [
+      ['q' => 'Is the Blind-Spot Challenge really free?', 'a' => 'Yes. The self-assessment on this page is free and does not require an account. It provides an indicative overview based on your answers, not a technical security test.'],
+      ['q' => 'Does completing the challenge mean my business is secure?', 'a' => 'No. It is an educational self-assessment, not a technical audit, penetration test or guarantee. It cannot verify your systems, configurations or controls.'],
+      ['q' => 'What is a cyber security assessment?', 'a' => 'It is a structured review of agreed parts of an organisation\'s security arrangements. The exact systems, methods, deliverables and limitations should be agreed in writing before work starts.'],
+      ['q' => 'Can Nexteck help with Cyber Essentials?', 'a' => 'Nexteck can discuss readiness and preparation support where available. Cyber Essentials certification is awarded through an authorised certification body following the applicable assessment process.'],
+      ['q' => 'Will an assessment disrupt our business?', 'a' => 'That depends on the agreed scope and testing method. Any technical testing should be authorised, planned and discussed in advance, including timing, exclusions and potential operational impact.'],
+    ];
+    $seo = \App\Services\SeoService::resolve('cybersecurity', [
+      'title' => 'Cyber Security Consulting & Audits UK | Nexteck',
+      'description' => 'Discover cyber security blind spots with Nexteck. Practical assessments, Microsoft 365 hardening, and Cyber Essentials readiness for UK, US & UAE firms.',
+      'focus_keyword' => 'Cyber Security Consulting',
+      'secondary_keywords' => 'Cyber Security Assessments UK, Cyber Essentials Readiness, Vulnerability Assessments, Microsoft 365 Security Consulting',
+      'canonical' => \App\Services\SeoService::canonicalUrl('/cyber-security'),
+      'hreflang' => true,
+    ]);
+    $cyberBreadcrumbs = [
+      ['name' => 'Home', 'url' => '/'],
+      ['name' => 'Services', 'url' => '/services'],
+      ['name' => 'Cyber Security Consulting', 'url' => '/cyber-security'],
+    ];
+    $schemas = [
+      \App\Services\SeoService::organizationSchema(),
+      \App\Services\SeoService::serviceSchema('Cyber Security Consulting & Blind-Spot Assessment', 'Cyber Security Consulting', $seo['description'], '/cyber-security'),
+      \App\Services\SeoService::breadcrumbSchema($cyberBreadcrumbs),
+      \App\Services\SeoService::faqSchema($cyberFaqs),
+    ];
+  @endphp
+  <x-seo.meta :seo="$seo" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="theme-color" content="#10132d">
-  <meta name="description" content="Discover potential cyber security blind spots in your business with Nexteck's free 5-minute SME Cyber Security Blind-Spot Challenge. Practical cyber security support for UK businesses.">
-  <title>Nexteck Cyber Security | Don't Be an Easy Target</title>
-  <link rel="canonical" href="{{ url('/cyber-security') }}">
 
   <!-- Google Fonts & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
+  <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
   <style>
     :root {
@@ -1048,6 +1072,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
+          <x-seo.breadcrumbs :items="$cyberBreadcrumbs" :dark="true" />
           <div class="eyebrow"><i class="dot"></i> Cyber security for UK SMEs</div>
           <h1>Don't be an <span>easy target.</span></h1>
           <p>Could your business be overlooking a cyber security weakness? Discover potential blind spots and get practical next steps with Nexteck.</p>

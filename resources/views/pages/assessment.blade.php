@@ -2,18 +2,31 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Business Technology Health Check &amp; AI Readiness Assessment | Nexteck London</title>
-    <meta name="description" content="Take our free 2-minute Business Technology Health Check. Evaluate operational bottlenecks, system integration maturity, and pragmatic AI readiness for your UK business.">
-    <link rel="canonical" href="{{ url('/assessment') }}">
+    @php
+        $seo = \App\Services\SeoService::resolve('assessment', [
+            'title' => 'Business Tech Health Check & AI Assessment | Nexteck',
+            'description' => 'Take Nexteck’s 2-minute Business Technology Health Check to benchmark operational bottlenecks, system integration maturity, and AI readiness.',
+            'focus_keyword' => 'AI Readiness Assessment UK',
+            'secondary_keywords' => 'IT Health Check UK, Business Technology Audit, SME AI Strategy Assessment',
+            'canonical' => \App\Services\SeoService::canonicalUrl('/assessment'),
+        ]);
+        $breadcrumbs = [
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Technology Health Check', 'url' => '/assessment'],
+        ];
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         .hero-sec {

@@ -2847,7 +2847,7 @@
                         </p>
                         <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span style="font-size:0.76rem; color:#64748B; font-weight:600;"><i class="fa-solid fa-train" style="color:#0072CE; margin-right:4px;"></i> Rail &amp; Infrastructure</span>
-                            <a href="https://pearlconrail.com" target="_blank" rel="noopener" style="font-size:0.82rem; font-weight:700; color:#0072CE; display:inline-flex; align-items:center; gap:4px;">Visit Website <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i></a>
+                            <a href="https://pearlconrail.com" target="_blank" rel="noopener" style="font-size:0.82rem; font-weight:700; color:#0072CE; display:inline-flex; align-items:center; gap:4px;">Visit Pearlcon Engineering <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2871,7 +2871,7 @@
                         </p>
                         <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span style="font-size:0.76rem; color:#64748B; font-weight:600;"><i class="fa-solid fa-industry" style="color:#00A3AD; margin-right:4px;"></i> Industrial Automation</span>
-                            <a href="{{ route('landing') }}#book" style="font-size:0.82rem; font-weight:700; color:#00A3AD; display:inline-flex; align-items:center; gap:4px;">Explore Solutions <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
+                            <a href="{{ route('services.show', 'business-automation') }}" style="font-size:0.82rem; font-weight:700; color:#00A3AD; display:inline-flex; align-items:center; gap:4px;">Explore HYST Automation <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2897,7 +2897,7 @@
                         </p>
                         <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span style="font-size:0.76rem; color:#64748B; font-weight:600;"><i class="fa-solid fa-network-wired" style="color:#72246C; margin-right:4px;"></i> Enterprise Gateway</span>
-                            <a href="{{ route('landing') }}#book" style="font-size:0.82rem; font-weight:700; color:#72246C; display:inline-flex; align-items:center; gap:4px;">Explore Solutions <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
+                            <a href="{{ route('services.show', 'system-integration') }}" style="font-size:0.82rem; font-weight:700; color:#72246C; display:inline-flex; align-items:center; gap:4px;">Explore BizConn Integration <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2921,7 +2921,7 @@
                         </p>
                         <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span style="font-size:0.76rem; color:#64748B; font-weight:600;"><i class="fa-solid fa-palette" style="color:#E4007C; margin-right:4px;"></i> Brand Experience</span>
-                            <a href="{{ route('landing') }}#book" style="font-size:0.82rem; font-weight:700; color:#E4007C; display:inline-flex; align-items:center; gap:4px;">Explore Solutions <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
+                            <a href="{{ route('services.show', 'crm-development') }}" style="font-size:0.82rem; font-weight:700; color:#E4007C; display:inline-flex; align-items:center; gap:4px;">Explore BRNDS Commerce <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2972,7 +2972,7 @@
                         </p>
                         <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span style="font-size:0.76rem; color:#64748B; font-weight:600;"><i class="fa-solid fa-bolt" style="color:#4338CA; margin-right:4px;"></i> Velocity Accelerator</span>
-                            <a href="{{ route('landing') }}#book" style="font-size:0.82rem; font-weight:700; color:#4338CA; display:inline-flex; align-items:center; gap:4px;">Explore Solutions <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
+                            <a href="{{ route('services.show', 'custom-software-development') }}" style="font-size:0.82rem; font-weight:700; color:#4338CA; display:inline-flex; align-items:center; gap:4px;">Explore Boltix Cloud &amp; DevOps <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;"></i></a>
                         </div>
                     </div>
                 </div>
@@ -3007,7 +3007,7 @@
 
     <!-- ================= 6C. ENTERPRISE TRANSFORMATION SPOTLIGHT BANNER  ================= -->
     <section class="wp-spotlight-section" aria-label="Enterprise Transformation Spotlight">
-        <div class="wp-spotlight-bg" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=2000&q=80');"></div>
+        <div class="wp-spotlight-bg" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1440&q=75&fm=webp');"></div>
         <div class="wp-spotlight-overlay"></div>
         <div class="wp-wrap" style="position:relative; z-index:3;">
             <div class="wp-spotlight-content rv">
@@ -3019,8 +3019,8 @@
                     Nexteck partners with enterprise leadership to embed AI into everyday work, strengthening leadership alignment, workforce capability, and long-term enterprise readiness beyond tools alone.
                 </p>
                 <div class="wp-spotlight-actions">
-                    <a href="{{ route('landing') }}#book" class="wp-spotlight-btn">
-                        Read More <i class="fa-solid fa-arrow-right" style="margin-left:6px; font-size:0.85em;"></i>
+                    <a href="{{ route('services.show', 'ai-development') }}" class="wp-spotlight-btn">
+                        Explore AI Integration Services <i class="fa-solid fa-arrow-right" style="margin-left:6px; font-size:0.85em;"></i>
                     </a>
                 </div>
             </div>
@@ -3053,7 +3053,7 @@
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Enterprise AI Operating Model Data Stream" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Enterprise AI Operating Model Data Stream" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-brand">NEXTECK<b>•AI</b></span>
                         <span class="wp-mosaic-sublabel">C-Suite Intelligence</span>
@@ -3064,7 +3064,7 @@
             <!-- Row 2: Item 2 (Image Left, Text Right) - From Image 2 & 4 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80" alt="Global Trade and Container Logistics Vessel" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Global Trade and Container Logistics Vessel" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-ship" style="margin-right:5px;"></i> Maritime &amp; Global Trade</span>
                     </div>
@@ -3073,7 +3073,7 @@
                     <span class="wp-mosaic-pill">Global Supply Chains</span>
                     <h3 class="wp-mosaic-title">Global trade needs AI and leaders willing to invest despite uncertainty</h3>
                     <p class="wp-mosaic-desc">The global business landscape is being reshaped in real time. Sweeping tariffs and compliance mandates prompt international enterprises to prepare for disruption while major exporters deploy autonomous visibility.</p>
-                    <a href="{{ route('industries.index') }}" class="wp-mosaic-link">
+                    <a href="{{ route('industries.show', 'logistics-supply-chain') }}" class="wp-mosaic-link">
                         Explore Supply Chain Solutions <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -3090,7 +3090,7 @@
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" alt="High-Bay Automated Logistics Warehouse" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="High-Bay Automated Logistics Warehouse" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-boxes-stacked" style="margin-right:5px;"></i> Autonomous Warehousing</span>
                     </div>
@@ -3100,7 +3100,7 @@
             <!-- Row 4: Item 4 (Image Left, Text Right) - From Image 3 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=1200&q=80" alt="Consumer Goods and Retail Technology Intelligence" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Consumer Goods and Retail Technology Intelligence" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-store" style="margin-right:5px;"></i> Omnichannel &amp; Retail</span>
                     </div>
@@ -3109,7 +3109,7 @@
                     <span class="wp-mosaic-pill">Consumer Goods Intelligence</span>
                     <h3 class="wp-mosaic-title">The Next Big Thing: Supply Chain Intelligence</h3>
                     <p class="wp-mosaic-desc">A Consumer Goods &amp; Multi-site Distribution report in collaboration with Nexteck Advisory. Delivering real-time inventory visibility across distributed physical networks without software fragmentation.</p>
-                    <a href="{{ route('industries.index') }}" class="wp-mosaic-link">
+                    <a href="{{ route('industries.show', 'e-commerce') }}" class="wp-mosaic-link">
                         Explore Retail Case Study <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -3122,11 +3122,11 @@
                     <h3 class="wp-mosaic-title">Scaling Generative AI: A Change Management Challenge, Not Just a Technology One</h3>
                     <p class="wp-mosaic-desc">AI’s potential is unlocked when centered on people — requiring cultural readiness, thoughtful integration, and strategic change, not just technical deployment.</p>
                     <a href="{{ route('landing') }}#book" class="wp-mosaic-link">
-                        Read Whitepaper <i class="fa-solid fa-arrow-right"></i>
+                        Request AI Readiness Briefing <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Enterprise Leadership and Change Management Workshop" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="Enterprise Leadership and Change Management Workshop" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-users-gear" style="margin-right:5px;"></i> People &amp; Culture</span>
                     </div>
@@ -3136,7 +3136,7 @@
             <!-- Row 6: Item 6 (Image Left, Text Right) - From Image 5 -->
             <div class="wp-mosaic-row wp-mosaic-reverse">
                 <div class="wp-mosaic-cell wp-mosaic-media rv">
-                    <img src="https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=1200&q=80" alt="UK and International Transport Hub Operations" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=760&h=500&q=75&fm=webp" alt="UK and International Transport Hub Operations" width="760" height="500" loading="lazy" decoding="async">
                     <div class="wp-mosaic-media-badge">
                         <span class="wp-mosaic-sublabel"><i class="fa-solid fa-plane-departure" style="margin-right:5px;"></i> Infrastructure &amp; Rail</span>
                     </div>
@@ -3145,8 +3145,8 @@
                     <span class="wp-mosaic-pill">Transportation &amp; Rail</span>
                     <h3 class="wp-mosaic-title">Travel &amp; Transportation: UK &amp; International Hubs Data and AI Strategy</h3>
                     <p class="wp-mosaic-desc">Consolidating safety and security data, passenger flow telemetry, and tracking sustainability metrics for high-efficiency enterprise transit networks.</p>
-                    <a href="{{ route('industries.show', 'rail-engineering') }}" class="wp-mosaic-link">
-                        Explore Transportation Case Study <i class="fa-solid fa-arrow-right"></i>
+                    <a href="{{ route('industries.show', 'railways') }}" class="wp-mosaic-link">
+                        Explore Transportation &amp; Rail <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -3289,7 +3289,7 @@
 
                     <!-- Live Countdown Card -->
                     <div class="wp-timer-card">
-                        <h4><i class="fa-regular fa-calendar-days" style="margin-right:6px; color:#38BDF8;"></i> Q4 2026 Audit Window Closes In:</h4>
+                        <h3><i class="fa-regular fa-calendar-days" style="margin-right:6px; color:#38BDF8;"></i> Q4 2026 Audit Window Closes In:</h3>
                         <div class="wp-countdown-digits">
                             <div class="wp-countdown-block">
                                 <b id="cd2-d">--</b>
@@ -3322,6 +3322,64 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8B. CORE TECHNOLOGY SERVICES & EXECUTIVE FAQ (AEO/SEO) ================= -->
+    <section class="wp-section wp-section-light" id="core-services" aria-label="Core Software and Consulting Services">
+        <div class="wp-wrap">
+            <div class="wp-sec-head rv">
+                <span class="wp-eyebrow"><span class="wp-dot"></span> Dedicated Engineering &amp; Advisory Practice</span>
+                <h2>Core Software, AI &amp; Enterprise IT Services</h2>
+                <p>
+                    Explore our specialist delivery practices engineered for UK, United States, and UAE organisations seeking measurable operational return without vendor lock-in.
+                </p>
+            </div>
+
+            <div class="wp-grid wp-g3" style="margin-bottom:4rem;">
+                @foreach([
+                    ['slug' => 'custom-software-development', 'title' => 'Custom Software Development', 'desc' => 'Bespoke web applications, client portals, and core business platforms with 100% client IP ownership.'],
+                    ['slug' => 'ai-development', 'title' => 'AI Development & Integration', 'desc' => 'Custom AI agents, document intelligence, and private enterprise AI workflows with strict data governance.'],
+                    ['slug' => 'business-automation', 'title' => 'Business Process Automation', 'desc' => 'Eliminate manual spreadsheet bridges and automate order-to-ledger, onboarding, and KPI reporting.'],
+                    ['slug' => 'erp-development', 'title' => 'Custom ERP Development', 'desc' => 'Unified inventory, procurement, and finance platforms or clean extensions for SAP and Oracle.'],
+                    ['slug' => 'crm-development', 'title' => 'CRM Development & Integration', 'desc' => 'Custom B2B CRMs and Salesforce integrations connecting sales pipelines to onboarding and billing.'],
+                    ['slug' => 'system-integration', 'title' => 'Enterprise System Integration', 'desc' => 'Resilient REST and webhook middleware bridging ERP, CRM, cloud warehouses, and legacy software.'],
+                    ['slug' => 'it-consulting', 'title' => 'IT Consulting & Technology Strategy', 'desc' => 'Vendor-neutral IT audits, build-vs-buy advisory, and costed 90-day technology roadmaps.'],
+                ] as $coreSvc)
+                    <div class="wp-trust-card rv" style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <h3>{{ $coreSvc['title'] }}</h3>
+                            <p>{{ $coreSvc['desc'] }}</p>
+                        </div>
+                        <a href="{{ route('services.show', $coreSvc['slug']) }}" style="display:inline-flex; align-items:center; gap:6px; margin-top:1rem; font-weight:700; font-size:0.88rem; color:var(--wp-blue, #382356); text-decoration:none;">
+                            Explore {{ $coreSvc['title'] }} <i class="fa-solid fa-arrow-right" style="font-size:0.78rem;"></i>
+                        </a>
+                    </div>
+                @endforeach
+                <div class="wp-trust-card rv" style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <h3>Cyber Security Consulting</h3>
+                        <p>NCSC Cyber Essentials readiness, vulnerability assessments, and Microsoft 365 cloud hardening.</p>
+                    </div>
+                    <a href="{{ route('cybersecurity.index') }}" style="display:inline-flex; align-items:center; gap:6px; margin-top:1rem; font-weight:700; font-size:0.88rem; color:var(--wp-blue, #382356); text-decoration:none;">
+                        Explore Cyber Security Consulting <i class="fa-solid fa-arrow-right" style="font-size:0.78rem;"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="wp-sec-head rv" style="margin-bottom:2rem;">
+                <span class="wp-eyebrow"><span class="wp-dot"></span> Decision-Maker Answers</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem;">
+                @foreach($homeFaqs as $faq)
+                    <div class="wp-trust-card rv" style="padding:1.5rem 1.75rem;">
+                        <h3 style="font-size:1.05rem; margin-bottom:0.65rem;">{{ $faq['q'] }}</h3>
+                        <p style="margin:0; font-size:0.92rem; line-height:1.6;">{{ $faq['a'] }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
