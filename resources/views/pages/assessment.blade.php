@@ -126,6 +126,7 @@
     <!-- ================= HERO ================= -->
     <header class="hero-sec">
         <div class="wp-wrap">
+            <div style="display:flex; justify-content:center;"><x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" /></div>
             <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> The Nexteck Diagnostic System</span>
             <h1>Business Technology Health Check &amp; AI Readiness Assessment</h1>
             <p>

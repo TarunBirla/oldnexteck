@@ -195,6 +195,7 @@
     <!-- ================= HERO ================= -->
     <header class="hero-sec">
         <div class="wp-wrap">
+            <div style="display:flex; justify-content:center;"><x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" /></div>
             <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> ROI &amp; Capacity Model</span>
             <h1>Automation Savings Calculator</h1>
             <p>

@@ -125,6 +125,7 @@
 
     <header class="hero">
         <div class="wp-wrap">
+            <div style="display:flex; justify-content:center;"><x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" /></div>
             <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> Legal &amp; Compliance</span>
             <h1>Privacy Policy &amp; Data Security</h1>
             <p>How Nexteck Consulting Ltd collects, processes, and safeguards corporate client data and operational inputs under UK GDPR and bilateral NDAs.</p>

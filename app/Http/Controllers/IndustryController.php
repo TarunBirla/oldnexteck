@@ -65,7 +65,12 @@ class IndustryController extends Controller
             $industry = Industry::where('slug', $slug)->where('is_active', true)->first();
 
             if (!$industry) {
-                abort(404);
+                $fallbackItem = collect(self::getIndustries())->firstWhere('slug', $slug);
+                if (!$fallbackItem) {
+                    abort(404);
+                }
+                $industry = (object) $fallbackItem;
+                $industry->image_url = asset($fallbackItem['image']);
             }
 
             $related = Industry::where('slug', '!=', $slug)

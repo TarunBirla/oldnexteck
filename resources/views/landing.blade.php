@@ -2,24 +2,24 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Software &amp; AI Strategy Call London | Nexteck Solutions</title>
-    <meta name="description" content="Book a free 45-min Software Architecture &amp; AI Strategy Call with Nexteck London. Get an objective, costed 90-day custom software &amp; IT roadmap for your business.">
-    <meta name="keywords" content="Software Development Company London, Custom Software Solutions London, Book IT Strategy Call UK, AI Audit London, Nexteck">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url('/landing') }}">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Nexteck">
-    <meta property="og:title" content="Book Software &amp; AI Strategy Call London | Nexteck Solutions">
-    <meta property="og:description" content="Book a free 45-min Software Architecture &amp; AI Strategy Call with Nexteck London. Get a costed 90-day custom software &amp; IT roadmap for your business.">
-    <meta property="og:url" content="{{ url('/landing') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Book Software &amp; AI Strategy Call London | Nexteck Solutions">
-    <meta name="twitter:description" content="Book a free 45-min Software Architecture &amp; AI Strategy Call with Nexteck London. Get a costed 90-day custom software &amp; IT roadmap for your business.">
+    @php
+        $seo = \App\Services\SeoService::resolve('landing', [
+            'title' => 'Book Software & AI Strategy Call UK | Nexteck',
+            'description' => 'Book a free 45-minute Software Architecture & AI Strategy Call with Nexteck. Get an objective, costed 90-day custom software & IT roadmap.',
+            'focus_keyword' => 'IT Consulting Company UK',
+            'secondary_keywords' => 'Software Architecture Consulting, Custom Software Development Company UK, AI Strategy Audit UK',
+            'canonical' => \App\Services\SeoService::canonicalUrl('/landing'),
+            'hreflang' => true,
+        ]);
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::breadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'Book Strategy Call', 'url' => '/landing'],
+            ]),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,26 +27,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Nexteck — Software Development Company London",
-      "url": "{{ url('/landing') }}",
-      "description": "End-to-end business, bespoke software architecture, IT strategy and AI readiness audits for SMEs in London & UK.",
-      "founder": {
-        "@type": "Organization",
-        "name": "Nexteck Leadership Team",
-        "jobTitle": "Principal Enterprise Architecture & Technology Consultants"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "London",
-        "addressCountry": "GB"
-      },
-      "areaServed": ["London", "United Kingdom"]
-    }
-    </script>
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         /* Landing Page Enterprise Grand Hero with Video Background */
@@ -1741,7 +1722,7 @@
                         "We were paying for six disconnected tools and using none of them properly. The audit showed us three did the job of six — and the integrations paid for the whole engagement in nine weeks."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/0.jpg') }}" alt="Manufacturing Leader">
+                        <img src="{{ asset('images/0.jpg') }}" alt="Manufacturing Leader" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Operations Director</b>
                             <span>50-person precision manufacturing firm · Midlands</span>
@@ -1754,7 +1735,7 @@
                         "I stopped being the bottleneck. SOPs, delegation, automation — my week went from firefighting to actually leading business development. First true holiday in three years."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/1.jpg') }}" alt="E-Commerce Founder">
+                        <img src="{{ asset('images/1.jpg') }}" alt="E-Commerce Founder" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Founder &amp; CEO</b>
                             <span>E-commerce brand · 11–50 staff · London</span>
@@ -1767,7 +1748,7 @@
                         "We'd been pitched AI multiple times by vendors. Nexteck was the first to objectively score where it genuinely helped and where it was unproven hype. We delivered phase one with zero AI — and it was exactly right."
                     </blockquote>
                     <div class="who">
-                        <img src="{{ asset('images/2.jpg') }}" alt="Financial Services Managing Partner">
+                        <img src="{{ asset('images/2.jpg') }}" alt="Financial Services Managing Partner" width="56" height="56" loading="lazy" decoding="async">
                         <div>
                             <b>Managing Partner</b>
                             <span>Financial services consultancy · UK</span>
@@ -2180,7 +2161,7 @@
 
     <!-- Floating Toast Notification -->
     <div class="toast" id="toast">
-        <img id="toastImg" src="{{ asset('images/0.jpg') }}" alt="Client Consultation">
+        <img id="toastImg" src="{{ asset('images/0.jpg') }}" alt="Client Consultation" width="44" height="44" loading="lazy" decoding="async">
         <div>
             <b id="toastName">A founder just requested a call</b>
             <span id="toastMeta">E-commerce · London</span>

@@ -2,28 +2,40 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industries &amp; Engineering Supply Chains | Nexteck London</title>
-    <meta name="description" content="Explore Nexteck's 9 targeted industries: Oil &amp; Gas, Mining &amp; Drilling, Industrial Plants, Railways, Water Treatment, Chemicals, Manufacturing, Medical &amp; Global Sourcing.">
-    <meta name="keywords" content="Industrial Sourcing London, Oil Gas Petrochemicals Sourcing, Mining Drilling Consumables, Railways pearlconrail.co.uk, Manufacturing Plants Supply, Low Cost Country Sourcing India Asia, UK Engineering Procurement">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url('/industries') }}">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Nexteck">
-    <meta property="og:title" content="Industries &amp; Engineering Supply Chains | Nexteck London">
-    <meta property="og:description" content="Explore Nexteck's 9 targeted industries: Oil &amp; Gas, Mining &amp; Drilling, Industrial Plants, Railways, Water Treatment, Chemicals, Manufacturing, Medical &amp; Global Sourcing.">
-    <meta property="og:url" content="{{ url('/industries') }}">
-    <meta name="twitter:card" content="summary_large_image">
+    @php
+        $currentPage = method_exists($industries, 'currentPage') ? $industries->currentPage() : 1;
+        $canonicalPath = $currentPage > 1 ? '/industries?page=' . $currentPage : '/industries';
+        $seo = \App\Services\SeoService::resolve('industries.index', [
+            'title' => ($currentPage > 1 ? "Industries (Page {$currentPage}) | " : 'Industries & Engineering Supply | ') . 'Nexteck UK',
+            'description' => 'Explore Nexteck software, AI automation, and engineering supply solutions across Financial Services, Healthcare, Manufacturing, Retail & Logistics.',
+            'focus_keyword' => 'Enterprise Software Solutions',
+            'secondary_keywords' => 'Banking Software UK, Manufacturing ERP Solutions, Logistics Supply Chain Software, Industrial Sourcing UK',
+            'canonical' => \App\Services\SeoService::canonicalUrl($canonicalPath),
+            'hreflang' => true,
+        ]);
+        $breadcrumbs = [
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Industries', 'url' => '/industries'],
+        ];
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
+    @if(method_exists($industries, 'previousPageUrl') && $industries->previousPageUrl())
+        <link rel="prev" href="{{ $industries->previousPageUrl() }}">
+    @endif
+    @if(method_exists($industries, 'nextPageUrl') && $industries->nextPageUrl())
+        <link rel="next" href="{{ $industries->nextPageUrl() }}">
+    @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         .ind-hero {
@@ -195,6 +207,7 @@
     <!-- ================= HERO ================= -->
     <section class="ind-hero">
         <div class="wp-wrap">
+            <div style="display:flex; justify-content:center;"><x-seo.breadcrumbs :items="$breadcrumbs" :dark="true" /></div>
             <span class="wp-eyebrow on-navy"><span class="wp-dot"></span> Regulated Sectors &amp; Supply Chains</span>
             <h1>Industries &amp; Engineering Sourcing</h1>
             <p>From financial architecture to heavy rail rolling stock and precision pumps: Nexteck delivers end-to-end technology, systems integration, and global supply procurement.</p>
@@ -214,34 +227,40 @@
                         $slug = is_object($ind) ? $ind->slug : $ind['slug'];
                         $tagline = is_object($ind) ? $ind->tagline : $ind['tagline'];
                         $shortDesc = is_object($ind) ? $ind->short_desc : $ind['short_desc'];
-                        $image = is_object($ind) ? ($ind->image_url ?? asset($ind->image ?? 'images/A3.png')) : (isset($ind['image_url']) ? $ind['image_url'] : asset($ind['image'] ?? 'images/A3.png'));
+                        $image = is_object($ind) ? ($ind->image_url ?? asset($ind->image ?? 'images/A3.webp')) : (isset($ind['image_url']) ? $ind['image_url'] : asset($ind['image'] ?? 'images/A3.webp'));
                     @endphp
 
                     <article class="ind-card rv" data-spectrum="{{ $accent }}">
                         <div class="ind-img-wrap">
-                            <img src="{{ $image }}" alt="{{ $title }}" class="ind-img" loading="lazy">
+                            <img src="{{ $image }}" alt="{{ $title }} software and engineering solutions" class="ind-img" width="720" height="405" loading="lazy" decoding="async">
                         </div>
                         <div class="ind-body">
                             <span class="wp-badge wp-badge-{{ $accent }}" style="align-self:flex-start;">{{ $title }}</span>
-                            <h3>
+                            <h2 style="font-size:1.25rem; line-height:1.35; margin:0.45rem 0 0.6rem;">
                                 <a href="{{ route('industries.show', $slug) }}" style="color:inherit; text-decoration:none;">{{ $tagline }}</a>
-                            </h3>
+                            </h2>
                             <p>{{ Str::limit($shortDesc, 115) }}</p>
                             <a href="{{ route('industries.show', $slug) }}" class="ind-link">
-                                Explore Sector Scope <i class="fa-solid fa-arrow-right" style="font-size:0.82rem; margin-left:4px;"></i>
+                                Explore {{ $title }} <i class="fa-solid fa-arrow-right" style="font-size:0.82rem; margin-left:4px;"></i>
                             </a>
                         </div>
                     </article>
                 @endforeach
             </div>
 
+            @if(method_exists($industries, 'links') && $industries->hasPages())
+                <div style="margin-top:2.5rem;">
+                    {{ $industries->links('partials.pagination') }}
+                </div>
+            @endif
+
             <!-- Global Low-Cost Country Sourcing & Rail Partnership Banner -->
             <div class="sourcing-banner rv">
                 <div style="max-width:760px;">
                     <span class="wp-badge wp-badge-teal" style="margin-bottom:0.85rem;">Global Supply &amp; Strategic Rail Bridge</span>
-                    <h3 style="font-size:1.55rem; color:var(--wp-navy-900); margin-bottom:0.5rem;">
+                    <h2 style="font-size:1.55rem; color:var(--wp-navy-900); margin-bottom:0.5rem;">
                         International Engineering Procurement &amp; Low-Cost Country Sourcing
-                    </h3>
+                    </h2>
                     <p style="color:var(--wp-text-body); font-size:0.96rem; line-height:1.6; margin:0;">
                         Nexteck de-risks overseas procurement by bridging vetted Tier-1 manufacturing capacity across India (Pune, Chennai, Gujarat) and Europe into UK supply chains. Partnered strategically with <a href="https://pearlconrail.com" target="_blank" rel="noopener" style="color:var(--wp-blue); font-weight:700;">pearlconrail.co.uk</a> for railway bogies, track materials, and rolling stock components.
                     </p>

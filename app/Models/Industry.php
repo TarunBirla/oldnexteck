@@ -40,11 +40,16 @@ class Industry extends Model
     public function getImageUrlAttribute(): string
     {
         if (empty($this->image)) {
-            return asset('images/A3.png');
+            return asset(file_exists(public_path('images/A3.webp')) ? 'images/A3.webp' : 'images/A3.png');
         }
 
         if (Str::startsWith($this->image, ['http://', 'https://'])) {
             return $this->image;
+        }
+
+        $webp = preg_replace('/\.png$/i', '.webp', $this->image);
+        if ($webp && file_exists(public_path($webp))) {
+            return asset($webp);
         }
 
         return asset($this->image);
@@ -528,6 +533,32 @@ class Industry extends Model
                 ],
                 'why_nexteck' => 'Sourcing from low-cost countries often fails due to quality deviations or communication gaps. Nexteck acts as your on-the-ground engineering bridge — verifying factories, enforcing UK quality tolerances, and handling international shipping seamlessly.',
                 'sort_order'  => 15,
+                'is_active'   => true,
+            ],
+            [
+                'title'       => 'Logistics & Supply Chain',
+                'slug'        => 'logistics-supply-chain',
+                'tagline'     => 'Real-time visibility across freight, warehousing & customs',
+                'image'       => 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=760&q=75&fm=webp',
+                'short_desc'  => 'Bespoke TMS/WMS integration, automated EDI supplier feeds, customs documentation workflows, and live fleet telemetry for UK, US & UAE supply chains.',
+                'seo_title'   => 'Logistics & Supply Chain Software Solutions | Nexteck',
+                'meta_desc'   => 'Custom logistics software, warehouse & 3PL ERP integration, and AI supply chain automation for UK, US & UAE freight and distribution firms.',
+                'keywords'    => [
+                    'Logistics and supply chain software development UK',
+                    'Warehouse management WMS ERP integration',
+                    'Freight and 3PL workflow automation',
+                    'EDI supplier pipeline integration',
+                    'Supply chain visibility software UAE USA UK'
+                ],
+                'highlights'  => [
+                    'Real-time shipment, warehouse stock, and 3PL order routing across multiple hubs',
+                    'Automated EDI, ASN, and customs manifest generation replacing manual spreadsheets',
+                    'Bi-directional integration between WMS, SAP/Oracle ERP, and customer portals',
+                    'Exception-based SLA alerting for delayed consignments and carrier discrepancies',
+                    'Automated supplier compliance tracking and freight landed-cost reporting'
+                ],
+                'why_nexteck' => 'Disconnected freight, warehouse, and accounting tools cause costly delays and blind spots. Nexteck unifies logistics data pipelines so operations leaders spot bottlenecks early and scale volume without adding back-office headcount.',
+                'sort_order'  => 16,
                 'is_active'   => true,
             ],
         ];

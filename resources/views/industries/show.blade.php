@@ -10,31 +10,34 @@
     $industryMetaDesc = is_object($industry) ? ($industry->meta_desc ?: $industryTagline) : ($industry['meta_desc'] ?? $industryTagline);
     $industryKeywords = is_object($industry) ? ($industry->keywords ?? []) : ($industry['keywords'] ?? []);
     $industryKeywordsStr = is_array($industryKeywords) ? implode(', ', $industryKeywords) : (string)$industryKeywords;
+
+    $seo = \App\Services\SeoService::resolve('industry:' . $industrySlug, [
+        'title' => $industrySeoTitle,
+        'description' => $industryMetaDesc,
+        'focus_keyword' => $industryTitle . ' Software & Solutions UK',
+        'secondary_keywords' => $industryKeywordsStr,
+        'canonical' => \App\Services\SeoService::canonicalUrl('/industries/' . $industrySlug),
+        'og_type' => 'article',
+        'og_image' => $industryImage,
+        'schema_type' => 'Service',
+        'hreflang' => true,
+    ]);
+    $breadcrumbs = [
+        ['name' => 'Home', 'url' => '/'],
+        ['name' => 'Industries', 'url' => '/industries'],
+        ['name' => $industryTitle, 'url' => '/industries/' . $industrySlug],
+    ];
+    $schemas = [
+        \App\Services\SeoService::organizationSchema(),
+        \App\Services\SeoService::serviceSchema($industryTitle . ' — Software & Engineering Solutions', $industryTitle . ' Solutions', $industryMetaDesc, '/industries/' . $industrySlug),
+        \App\Services\SeoService::breadcrumbSchema($breadcrumbs),
+    ];
 @endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $industrySeoTitle }}</title>
-    <meta name="description" content="{{ $industryMetaDesc }}">
-    <meta name="keywords" content="{{ $industryKeywordsStr }}, Nexteck London, UK Engineering Supply">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url('/industries/' . $industrySlug) }}">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Nexteck">
-    <meta property="og:title" content="{{ $industrySeoTitle }}">
-    <meta property="og:description" content="{{ $industryMetaDesc }}">
-    <meta property="og:image" content="{{ $industryImage }}">
-    <meta property="og:url" content="{{ url('/industries/' . $industrySlug) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $industrySeoTitle }}">
-    <meta name="twitter:description" content="{{ $industryMetaDesc }}">
-    <meta name="twitter:image" content="{{ $industryImage }}">
+    <x-seo.meta :seo="$seo" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,26 +45,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "{{ $industryTitle }} — Sourcing & Technology Solutions",
-      "serviceType": "Industrial Sourcing & Technology Consulting",
-      "provider": {
-        "@type": "ProfessionalService",
-        "name": "Nexteck",
-        "url": "{{ url('/') }}",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "London",
-          "addressCountry": "GB"
-        }
-      },
-      "areaServed": ["United Kingdom", "London", "Global"],
-      "description": "{{ $industryMetaDesc }}"
-    }
-    </script>
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         .detail-hero {
@@ -265,7 +249,7 @@
     <main class="wp-wrap detail-layout">
         <!-- Left Content Area -->
         <div>
-            <img src="{{ $industryImage }}" alt="{{ $industryTitle }}" class="detail-main-img">
+            <img src="{{ $industryImage }}" alt="{{ $industryTitle }} software and automation solutions" class="detail-main-img" width="760" height="430" loading="eager" decoding="async">
 
             <h2 class="detail-section-title">Technical Capabilities &amp; Supply Scope</h2>
             
@@ -296,6 +280,16 @@
                     </p>
                 </div>
             @endif
+
+            <div style="margin-top:2rem; padding:1.5rem; background:#FFFFFF; border:1px solid var(--wp-border); border-radius:var(--wp-radius-md);">
+                <h2 style="font-size:1.15rem; color:var(--wp-navy-900); margin-bottom:0.75rem;">Relevant Nexteck Services for {{ $industryTitle }}</h2>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                    <a href="{{ route('services.show', 'custom-software-development') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Custom Software Development</a>
+                    <a href="{{ route('services.show', 'ai-development') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">AI Development &amp; Integration</a>
+                    <a href="{{ route('services.show', 'system-integration') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Enterprise System Integration</a>
+                    <a href="{{ route('cybersecurity.index') }}" class="btn-wp btn-wp-outline" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Cyber Security Consulting</a>
+                </div>
+            </div>
 
             <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-top:2rem;">
                 <a href="{{ route('landing') }}#book" class="btn-wp btn-wp-primary btn-wp-lg">
