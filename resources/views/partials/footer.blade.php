@@ -33,6 +33,7 @@
         margin-bottom: 4rem;
     }
 
+    .wp-foot-col .wp-foot-heading,
     .wp-foot-col h4 {
         color: #FFFFFF;
         font-family: var(--wp-font-display, 'Plus Jakarta Sans', sans-serif);
@@ -44,6 +45,7 @@
         position: relative;
         display: inline-block;
     }
+    .wp-foot-col .wp-foot-heading::after,
     .wp-foot-col h4::after {
         content: "";
         position: absolute;
@@ -333,39 +335,37 @@
 
             <!-- Capabilities & Solutions -->
             <div class="wp-foot-col">
-                <h4>Capabilities</h4>
+                <p class="wp-foot-heading">Services &amp; Solutions</p>
                 <div class="wp-foot-links">
-                    <a href="{{ route('home') }}">Platform Overview</a>
-                    <a href="{{ route('home') }}#method">Methodology (4 Stages)</a>
-                    <a href="{{ route('industries.index') }}">Industries (9 Sectors)</a>
-                    <a href="{{ route('cybersecurity.index') }}">Cyber Security &amp; Audits</a>
-                    <a href="{{ route('assessment.index') }}">Technology Health Check</a>
-                    <a href="{{ route('calculator.index') }}">Automation ROI Calculator</a>
-                    <a href="{{ route('blogs.index') }}">Insights &amp; Whitepapers</a>
-                    <a href="{{ route('home') }}#urgency">Why Now &amp; Risk Reversal</a>
+                    <a href="{{ route('services.index') }}">All Software &amp; IT Services</a>
+                    <a href="{{ route('services.show', 'custom-software-development') }}">Custom Software Development</a>
+                    <a href="{{ route('services.show', 'ai-development') }}">AI Development &amp; Integration</a>
+                    <a href="{{ route('services.show', 'business-automation') }}">Business Process Automation</a>
+                    <a href="{{ route('services.show', 'erp-development') }}">Custom ERP Development</a>
+                    <a href="{{ route('services.show', 'crm-development') }}">CRM Development</a>
+                    <a href="{{ route('services.show', 'system-integration') }}">Enterprise System Integration</a>
+                    <a href="{{ route('services.show', 'it-consulting') }}">IT Consulting &amp; Strategy</a>
                 </div>
             </div>
 
             <!-- Our Partners (The 7 Partners) -->
             <div class="wp-foot-col">
-                <h4>Our Partners</h4>
+                <p class="wp-foot-heading">Industries &amp; Tools</p>
                 <div class="wp-foot-links">
-                    <a href="{{ route('home') }}#partner-pearlcon">Pearlcon Engineering</a>
-                    <a href="{{ route('home') }}#partner-hyst">HYST</a>
-                    <a href="{{ route('home') }}#partner-bizconn">BizConn</a>
-                    <a href="{{ route('home') }}#partner-brnds">BRNDS</a>
-                    <a href="{{ route('home') }}#partner-bi-manager">BI Manager</a>
-                    <a href="{{ route('home') }}#partner-boltix">Boltix</a>
-                    <a href="{{ route('home') }}#partner-yodoc">Yodoc</a>
-                    <a href="{{ route('home') }}#partners" style="color:#38BDF8 !important; font-weight:700;">
-                        <span>View Ecosystem <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i></span>
-                    </a>
+                    <a href="{{ route('industries.index') }}">All Industry Sectors</a>
+                    <a href="{{ route('industries.show', 'banking-fintech') }}">Banking &amp; Financial Services</a>
+                    <a href="{{ route('industries.show', 'manufacturing') }}">Manufacturing &amp; Plants</a>
+                    <a href="{{ route('industries.show', 'logistics-supply-chain') }}">Logistics &amp; Supply Chain</a>
+                    <a href="{{ route('industries.show', 'e-commerce') }}">Retail &amp; E-commerce</a>
+                    <a href="{{ route('assessment.index') }}">Technology Health Check</a>
+                    <a href="{{ route('calculator.index') }}">Automation ROI Calculator</a>
+                    <a href="{{ route('blogs.index') }}">Insights &amp; Whitepapers</a>
                 </div>
             </div>
 
             <!-- Cyber Security Solutions (5 Core Pillars) -->
             <div class="wp-foot-col">
-                <h4>Cyber Security</h4>
+                <p class="wp-foot-heading">Cyber Security</p>
                 <div class="wp-foot-links">
                     <a href="{{ route('cybersecurity.index') }}">Protect from Cyber Threats</a>
                     <a href="{{ route('cybersecurity.index') }}#audit">End-to-End System Audit</a>
@@ -379,7 +379,7 @@
 
             <!-- Direct Contact & Engagement -->
             <div class="wp-foot-col">
-                <h4>Connect With Us</h4>
+                <p class="wp-foot-heading">Connect With Us</p>
                 <div class="wp-foot-links">
                     <a href="{{ route('landing') }}#book" style="color:#38BDF8 !important; font-weight:700;">
                         Schedule Strategy Call <i class="fa-solid fa-arrow-right" style="font-size:0.8rem; margin-left:4px;"></i>
@@ -419,9 +419,47 @@
             <span class="cta-extra-info">: <b>4 of 6 Remaining</b></span>
         </div>
         <span class="btn-cta-action">
-            Book Call <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i>
+            Book Consultation <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i>
         </span>
     </a>
 </aside>
 
 @include('components.engagement-modals')
+
+<script>
+(function() {
+    if (window.__nxtConversionTrackingBound) return;
+    window.__nxtConversionTrackingBound = true;
+
+    function fireGaEvent(name, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+        }
+    }
+
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('a');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('tel:')) {
+            fireGaEvent('phone_click', { link_url: href, page_path: window.location.pathname });
+        } else if (href.startsWith('mailto:')) {
+            fireGaEvent('email_click', { link_url: href, page_path: window.location.pathname });
+        } else if (href.includes('wa.me') || href.includes('whatsapp')) {
+            fireGaEvent('whatsapp_click', { link_url: href, page_path: window.location.pathname });
+        } else if (href.includes('#book') || href.includes('/landing')) {
+            fireGaEvent('consultation_cta_click', { link_text: (link.textContent || '').trim().slice(0, 60), page_path: window.location.pathname });
+        }
+    });
+
+    document.addEventListener('submit', function(e) {
+        const form = e.target;
+        if (!form || !form.id) return;
+        if (form.id === 'leadForm' || form.id === 'nxtStrategyForm') {
+            fireGaEvent('generate_lead', { form_id: form.id, page_path: window.location.pathname });
+        } else if (form.id.toLowerCase().includes('audit') || form.id.toLowerCase().includes('cyber')) {
+            fireGaEvent('quote_or_audit_submit', { form_id: form.id, page_path: window.location.pathname });
+        }
+    });
+})();
+</script>

@@ -895,7 +895,7 @@
                 <!-- STEP 4: CONTACT DETAILS -->
                 <div class="nxt-step-pane" id="nxtStep4" style="display:none;">
                     <div style="margin-bottom:1.2rem;">
-                        <h4 style="font-size:1.15rem; font-weight:700; color:var(--nxt-navy); margin:0 0 0.35rem 0;">Where should we send your preliminary scorecard?</h4>
+                        <p style="font-size:1.15rem; font-weight:700; color:var(--nxt-navy); margin:0 0 0.35rem 0;">Where should we send your preliminary scorecard?</p>
                         <p style="font-size:0.86rem; color:var(--nxt-muted); margin:0; line-height:1.45;">
                             We calculate your technology maturity score immediately on the next screen and generate personalised observations.
                         </p>
@@ -958,7 +958,7 @@
                             Indicative Technology Maturity
                         </span>
                         <div class="nxt-score-circle" id="nxtResultScore">--%</div>
-                        <h4 style="font-size:1.35rem; margin:0 0 0.4rem 0; color:#fff;" id="nxtResultTier">Emerging</h4>
+                        <p style="font-size:1.35rem; font-weight:700; margin:0 0 0.4rem 0; color:#fff;" id="nxtResultTier">Emerging</p>
                         <p style="font-size:0.92rem; color:#CBD5E1; max-width:54ch; margin:0 auto; line-height:1.5;" id="nxtResultSummary">
                             Calculating assessment findings...
                         </p>

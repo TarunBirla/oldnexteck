@@ -1,12 +1,27 @@
 # robots.txt for Nexteck (https://www.thenexteck.com)
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /login
+Disallow: /api/
 Disallow: /run-migrations
 Disallow: /setup-admin-blog
 Disallow: /setup-toolkit-table
+Disallow: /setup-analytics-table
+Disallow: /setup-industries-table
+Disallow: /setup-engagement-tables
+Disallow: /storage-link
+Disallow: /optimize-clear
+Disallow: /view-clear
 
-# Explicitly allow AI & LLM Search Crawlers (ChatGPT, Perplexity, Claude, Google Gemini)
+# Explicitly allow Search & AI Crawlers (Google, Bing, ChatGPT, Perplexity, Claude, Gemini, Apple)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -26,6 +41,9 @@ User-agent: anthropic-ai
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.thenexteck.com/sitemap.xml

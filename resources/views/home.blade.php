@@ -2,27 +2,30 @@
 <html lang="en">
 
 <head>
-    @include('partials.analytics')
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise Software Architecture &amp; Technology Strategy | Nexteck London</title>
-    <meta name="description" content="Nexteck is a premier Software Architecture &amp; Technology Strategy Consultancy in London delivering bespoke enterprise platforms, IT audits, and AI roadmaps for UK enterprises &amp; SMEs.">
-    <meta name="keywords" content="Enterprise Software Development London, Custom Software Solutions London, Web Application Development London, Bespoke Software Architecture UK, AI Strategy Consultant London, IT Strategy Audit SMEs, Nexteck">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="author" content="Nexteck Consulting Ltd">
+    @php
+        $homeFaqs = [
+            ['q' => 'What services does Nexteck provide for UK, US, and UAE enterprises?', 'a' => 'Nexteck delivers custom software development, enterprise AI integration, business process automation, custom ERP and CRM development, enterprise system integration, IT strategy audits, and cyber security consulting.'],
+            ['q' => 'Do clients retain ownership of custom software built by Nexteck?', 'a' => 'Yes. Clients retain 100% ownership of all custom source code, architecture blueprints, SOPs, and dashboards delivered during the engagement.'],
+            ['q' => 'How does a Nexteck IT & AI Strategy Audit work?', 'a' => 'Our 4-stage diagnostic evaluates your operational bottlenecks, benchmarks against sector peers, scores high-ROI AI and automation opportunities, and produces a costed 90-day implementation roadmap under a mutual NDA.'],
+            ['q' => 'Can Nexteck integrate legacy software with SAP, Oracle, Salesforce, or Microsoft 365?', 'a' => 'Yes. We engineer resilient REST and webhook integration pipelines connecting legacy systems, ERPs, CRMs, cloud warehouses, and BI reporting platforms without operational downtime.'],
+        ];
+        $seo = \App\Services\SeoService::resolve('home', [
+            'title' => 'Custom Software & AI Strategy Company UK | Nexteck',
+            'description' => 'Nexteck is a UK software development & IT consulting company delivering custom software, AI automation, ERP/CRM integration, and strategy audits.',
+            'focus_keyword' => 'Custom Software Development Company UK',
+            'secondary_keywords' => 'Software Development Company UK, AI Development Company UK, Business Automation Services UK, IT Consulting Company UK, Enterprise Software Development',
+            'canonical' => \App\Services\SeoService::canonicalUrl('/'),
+            'hreflang' => true,
+        ]);
+        $schemas = [
+            \App\Services\SeoService::organizationSchema(),
+            \App\Services\SeoService::websiteSchema(),
+            \App\Services\SeoService::faqSchema($homeFaqs),
+        ];
+    @endphp
+    <x-seo.meta :seo="$seo" />
     <meta name="geo.region" content="GB-LND">
     <meta name="geo.placename" content="London">
-    <link rel="canonical" href="{{ url('/') }}">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Nexteck">
-    <meta property="og:title" content="Enterprise Software Architecture &amp; Technology Strategy | Nexteck London">
-    <meta property="og:description" content="Nexteck delivers end-to-end business audits, bespoke software engineering, and AI roadmaps for UK enterprises and SMEs.">
-    <meta property="og:url" content="{{ url('/') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Enterprise Software Architecture &amp; Technology Strategy | Nexteck London">
-    <meta name="twitter:description" content="Nexteck delivers end-to-end business audits, bespoke software engineering, and AI roadmaps for UK enterprises and SMEs.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,45 +33,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/nexteck-theme.css') }}">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "ProfessionalService",
-          "@id": "{{ url('/') }}#organization",
-          "name": "Nexteck — Enterprise Software Architecture London",
-          "url": "{{ url('/') }}",
-          "description": "Premier Software Development Company and IT Strategy Consultancy in London providing custom software solutions, end-to-end business audits, and AI readiness roadmaps for UK SMEs.",
-          "founder": {
-            "@type": "Organization",
-            "name": "Nexteck Leadership Team",
-            "jobTitle": "Principal Enterprise Architecture & Technology Consultants"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "London",
-            "addressCountry": "GB"
-          },
-          "areaServed": ["London", "United Kingdom"],
-          "knowsAbout": [
-            "Custom Software Development London",
-            "Web Application Development",
-            "Bespoke SaaS & CRM Solutions",
-            "AI Strategy & Workflow Automation",
-            "SME IT Roadmaps & Business Audits"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "{{ url('/') }}#website",
-          "url": "{{ url('/') }}",
-          "name": "Nexteck — Enterprise Software Architecture London",
-          "publisher": { "@id": "{{ url('/') }}#organization" }
-        }
-      ]
-    }
-    </script>
+    <x-seo.schema :schemas="$schemas" :custom-schema="$seo['custom_schema'] ?? null" />
 
     <style>
         /* Enterprise Full-Screen Hero */
@@ -108,19 +73,19 @@
             animation: heroKenBurns 24s infinite;
         }
         .wp-hero-bg-slide:nth-child(1) {
-            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80');
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1440&q=75&fm=webp');
             animation-delay: 0s;
         }
         .wp-hero-bg-slide:nth-child(2) {
-            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=80');
+            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1440&q=75&fm=webp');
             animation-delay: 6s;
         }
         .wp-hero-bg-slide:nth-child(3) {
-            background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=2000&q=80');
+            background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1440&q=75&fm=webp');
             animation-delay: 12s;
         }
         .wp-hero-bg-slide:nth-child(4) {
-            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80');
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1440&q=75&fm=webp');
             animation-delay: 18s;
         }
 
@@ -1604,6 +1569,7 @@
             backdrop-filter: blur(14px);
             text-align: center;
         }
+        .wp-timer-card h3,
         .wp-timer-card h4 {
             color: #FFFFFF;
             font-size: 0.92rem;
@@ -1745,6 +1711,7 @@
                 border-radius: 12px;
                 min-width: 0;
             }
+            .wp-timer-card h3,
             .wp-timer-card h4 {
                 font-size: 0.8rem;
                 margin-bottom: 1rem;
@@ -2215,7 +2182,7 @@
                 <!-- Card 01 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Manual processes eating your week" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Manual processes eating your week" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">01</span>
                     </div>
@@ -2229,7 +2196,7 @@
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-clock" style="color:#F472B6;"></i> Cost: <b>15&ndash;20 hrs/wk lost</b></span>
                             <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                                Audit Manual Friction <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2238,7 +2205,7 @@
                 <!-- Card 02 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Disconnected systems and silos" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Disconnected systems and silos" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">02</span>
                     </div>
@@ -2251,8 +2218,8 @@
                         <p>The same client entered into four disconnected tools. No single source of truth. Executive reports compiled manually from spreadsheet exports at 9pm.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-chart-pie" style="color:#382356;"></i> Cost: <b>3x reporting lag</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('services.show', 'system-integration') }}" class="wp-split-card-link">
+                                Explore System Integration <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2261,7 +2228,7 @@
                 <!-- Card 03 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Operations that will not scale" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Operations that will not scale" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">03</span>
                     </div>
@@ -2274,8 +2241,8 @@
                         <p>Service quality drops or leadership becomes the bottleneck the instant volume doubles. Adding headcount only increases friction instead of output.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-arrow-trend-down" style="color:#00B2A9;"></i> Cost: <b>Growth ceiling capped</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('services.show', 'business-automation') }}" class="wp-split-card-link">
+                                Explore Process Automation <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2284,7 +2251,7 @@
                 <!-- Card 04 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Repetitive administrative load" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Repetitive administrative load" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">04</span>
                     </div>
@@ -2297,8 +2264,8 @@
                         <p>Invoices, status inquiries, vendor chasing &mdash; none of it requires executive judgment, yet all of it lands squarely on leadership's desk.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-hourglass-half" style="color:#FFB81C;"></i> Cost: <b>30% executive overhead</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('calculator.index') }}" class="wp-split-card-link">
+                                Estimate Savings ROI <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2307,7 +2274,7 @@
                 <!-- Card 05 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI uncertainty and fatigue" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="AI uncertainty and fatigue" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">05</span>
                     </div>
@@ -2320,8 +2287,8 @@
                         <p>You recognize AI could transform workflows, but cannot separate genuine commercial value from vendor noise with zero demonstrable ROI.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-brain" style="color:#7C3AED;"></i> Cost: <b>Misdirected pilot budgets</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('services.show', 'ai-development') }}" class="wp-split-card-link">
+                                Explore AI Consulting <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2330,7 +2297,7 @@
                 <!-- Card 06 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Outdated technology debt" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Outdated technology debt" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">06</span>
                     </div>
@@ -2343,8 +2310,8 @@
                         <p>Legacy software stacks, unaddressed security exposure, and staff quietly inventing brittle personal workarounds instead of utilizing standard systems.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-shield-halved" style="color:#009A44;"></i> Cost: <b>Security &amp; outage risks</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('cybersecurity.index') }}" class="wp-split-card-link">
+                                Explore Cyber Security <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2353,7 +2320,7 @@
                 <!-- Card 07 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Software that does not talk" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Software that does not talk" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">07</span>
                     </div>
@@ -2366,8 +2333,8 @@
                         <p>Manual CSV transfers between platforms, mismatched records, and avoidable human errors caused by keying data between CRM, ERP, and accounting.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-arrows-rotate" style="color:#382356;"></i> Cost: <b>12% billing discrepancies</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('services.show', 'erp-development') }}" class="wp-split-card-link">
+                                Explore ERP &amp; CRM Sync <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2376,7 +2343,7 @@
                 <!-- Card 08 -->
                 <div class="wp-split-card rv">
                     <div class="wp-split-card-media">
-                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="Tools limiting your business model" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=520&h=300&q=75&fm=webp" alt="Tools limiting your business model" width="520" height="300" loading="lazy" decoding="async">
                         <div class="wp-split-card-overlay"></div>
                         <span class="wp-split-card-num">08</span>
                     </div>
@@ -2389,8 +2356,8 @@
                         <p>Your unique competitive advantage does not fit generic off-the-shelf software &mdash; business expansion is artificially capped by third-party limitations.</p>
                         <div class="wp-split-card-footer">
                             <span class="wp-split-card-impact"><i class="fa-solid fa-lock" style="color:#E4007C;"></i> Cost: <b>Revenue potential capped</b></span>
-                            <a href="{{ route('assessment.index') }}" class="wp-split-card-link">
-                                Audit Friction <i class="fa-solid fa-arrow-right"></i>
+                            <a href="{{ route('services.show', 'custom-software-development') }}" class="wp-split-card-link">
+                                Explore Custom Software <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -2437,7 +2404,7 @@
                         <b>Deliverable:</b> Industry Benchmark Matrix &mdash; gap scores, staged actions, owners, and milestones.
                     </div>
                     <div>
-                        <a href="{{ route('landing') }}#book" class="wp-method-btn">Read More</a>
+                        <a href="{{ route('services.show', 'it-consulting') }}" class="wp-method-btn">Explore Stage 1 Audit</a>
                     </div>
                 </div>
 
@@ -2450,7 +2417,7 @@
                         <b>Deliverable:</b> Competitor Tracker &mdash; positioning, pricing models, feature sets, and white space.
                     </div>
                     <div>
-                        <a href="{{ route('landing') }}#book" class="wp-method-btn">Read More</a>
+                        <a href="{{ route('landing') }}#book" class="wp-method-btn">Book Competitor Review</a>
                     </div>
                 </div>
 
@@ -2463,7 +2430,7 @@
                         <b>Deliverable:</b> AI &amp; IT Opportunity Log + SOP &amp; Delegation Register.
                     </div>
                     <div>
-                        <a href="{{ route('landing') }}#book" class="wp-method-btn">Read More</a>
+                        <a href="{{ route('services.show', 'ai-development') }}" class="wp-method-btn">Explore AI &amp; IT Roadmap</a>
                     </div>
                 </div>
 
@@ -2476,7 +2443,7 @@
                         <b>Deliverable:</b> KPI Dashboard &mdash; automated data feeds with red-flag alerts.
                     </div>
                     <div>
-                        <a href="{{ route('landing') }}#book" class="wp-method-btn">Read More</a>
+                        <a href="{{ route('services.show', 'business-automation') }}" class="wp-method-btn">Explore KPI Automation</a>
                     </div>
                 </div>
             </div>
@@ -2498,7 +2465,7 @@
             <div class="wp-road-split-banner rv">
                 <!-- Left: Deep Neon Curves Graphic + Bold Insight -->
                 <div class="wp-road-split-left">
-                    <div class="wp-road-split-left-bg" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="wp-road-split-left-bg" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=75&fm=webp');"></div>
                     <div class="wp-road-split-left-overlay"></div>
                     <div class="wp-road-split-left-content">
                         <span class="wp-road-split-tag">Executive Diagnostic Verdict</span>
@@ -2508,13 +2475,13 @@
                 </div>
 
                 <!-- Right: Warm Boardroom Handshake & Customer Success -->
-                <div class="wp-road-split-right" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80');">
+                <div class="wp-road-split-right" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=75&fm=webp');">
                     <div class="wp-road-split-right-overlay"></div>
                     <div class="wp-road-split-right-content">
                         <h3>Customer Success Stories.</h3>
                         <p>How Nexteck uses consulting-led, AI-powered strategies to help founders and executive leaders realize their commercial ambitions.</p>
                         <a href="{{ route('landing') }}#book" class="wp-road-split-btn">
-                            Learn More <i class="fa-solid fa-arrow-right" style="margin-left:6px; font-size:0.85em;"></i>
+                            Explore Executive Strategy <i class="fa-solid fa-arrow-right" style="margin-left:6px; font-size:0.85em;"></i>
                         </a>
                     </div>
                 </div>
@@ -2524,7 +2491,7 @@
             <div class="wp-road-mosaic-grid rv">
                 <!-- Row 1: Block 1 (Image: Hex Open Data) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Open Data and Cloud Infrastructure" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Open Data and Cloud Infrastructure" width="520" height="360" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Open Data &amp; Systems</span>
                 </div>
 
@@ -2535,13 +2502,13 @@
                         <p>Unifying fragmented ERP exports, client files, and manual spreadsheets into a reliable, single source of boardroom truth.</p>
                     </div>
                     <a href="{{ route('blogs.index') }}" class="wp-mosaic-tile-link">
-                        Read More <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
+                        Read Data &amp; AI Insights <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
                     </a>
                 </div>
 
                 <!-- Row 1: Block 3 (Image: Neural Cloud Network) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=800&q=80" alt="Industry Cloud Neural Network" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1507499739999-097706ad8914?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Industry Cloud Neural Network" width="520" height="360" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Cloud Infrastructure</span>
                 </div>
 
@@ -2551,8 +2518,8 @@
                         <h4>Why the Next Wave of Enterprise Strategy is Industry Clouds</h4>
                         <p>Deploying composable cloud architectures tailored to specific sector compliance, security, and supply chain telemetry.</p>
                     </div>
-                    <a href="{{ route('blogs.index') }}" class="wp-mosaic-tile-link">
-                        Read More <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
+                    <a href="{{ route('services.show', 'custom-software-development') }}" class="wp-mosaic-tile-link">
+                        Explore Cloud Architecture <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
                     </a>
                 </div>
 
@@ -2562,14 +2529,14 @@
                         <h4>Organizational Change Management and AI Adoption: Choosing the Right Partner</h4>
                         <p>Transforming enterprise culture with clear delegation matrices, step-by-step SOPs, and internal leadership enablement.</p>
                     </div>
-                    <a href="{{ route('blogs.index') }}" class="wp-mosaic-tile-link">
-                        Read More <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
+                    <a href="{{ route('services.show', 'ai-development') }}" class="wp-mosaic-tile-link">
+                        Explore AI Adoption Strategy <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
                     </a>
                 </div>
 
                 <!-- Row 2: Block 6 (Image: Boardroom Collaboration) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Executive Strategy Alignment" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Executive Strategy Alignment" width="520" height="360" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Executive Alignment</span>
                 </div>
 
@@ -2579,14 +2546,14 @@
                         <h4>Rethinking Fraud Detection &amp; Risk Beyond Classical Models with Machine Learning</h4>
                         <p>Implementing real-time transaction monitoring and anomaly detection to safeguard margins and reduce operational leakage.</p>
                     </div>
-                    <a href="{{ route('blogs.index') }}" class="wp-mosaic-tile-link">
-                        Read More <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
+                    <a href="{{ route('cybersecurity.index') }}" class="wp-mosaic-tile-link">
+                        Explore Risk &amp; Security <i class="fa-solid fa-play" style="font-size:0.65rem;"></i>
                     </a>
                 </div>
 
                 <!-- Row 2: Block 8 (Image: 3D Purple Wave Mesh) -->
                 <div class="wp-mosaic-tile wp-mosaic-tile-media">
-                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80" alt="Future-Proof Continuum Architecture" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=520&h=360&q=75&fm=webp" alt="Future-Proof Continuum Architecture" width="520" height="360" loading="lazy" decoding="async">
                     <span class="wp-mosaic-tile-tag">Continuous Scalability</span>
                 </div>
             </div>
@@ -2637,7 +2604,7 @@
                 </div>
 
                 <!-- Card 3: Sustainable Architecture (High-Contrast Natural Resiliency) -->
-                <div class="wp-road-card wp-road-card-nature" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80');">
+                <div class="wp-road-card wp-road-card-nature" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=640&q=75&fm=webp');">
                     <div class="wp-road-card-nature-overlay"></div>
                     <div class="wp-road-card-nature-content">
                         <span class="wp-nature-tag">Long-Term Resilience</span>
@@ -2665,16 +2632,23 @@
 
             <div class="wp-grid wp-g3">
                 @foreach($topIndustries as $ind)
+                    @php
+                        $rawIndImg = $ind->image ?? 'images/A3.png';
+                        $webpCandidate = preg_replace('/\.png$/i', '.webp', $rawIndImg);
+                        $indImgSrc = (!empty($webpCandidate) && file_exists(public_path($webpCandidate)))
+                            ? asset($webpCandidate)
+                            : ($ind->image_url ?? asset($rawIndImg));
+                    @endphp
                     <article class="wp-ind-card rv">
                         <div class="wp-ind-img-wrap">
-                            <img src="{{ $ind->image_url ?? (asset($ind->image ?? 'images/A3.png')) }}" alt="{{ $ind->title }}" loading="lazy">
+                            <img src="{{ $indImgSrc }}" alt="{{ $ind->title }} software and automation solutions" width="720" height="405" loading="lazy" decoding="async">
                         </div>
                         <div class="wp-ind-body">
                             <span class="wp-badge wp-badge-blue" style="align-self:flex-start;">{{ $ind->title }}</span>
                             <h3><a href="{{ route('industries.show', $ind->slug) }}" style="color:inherit;">{{ $ind->tagline }}</a></h3>
                             <p>{{ Str::limit($ind->short_desc, 100) }}</p>
                             <a href="{{ route('industries.show', $ind->slug) }}" class="wp-ind-link">
-                                Explore Capability Details <i class="fa-solid fa-arrow-right" style="font-size:0.82rem; margin-left:4px;"></i>
+                                Explore {{ $ind->title }} Solutions <i class="fa-solid fa-arrow-right" style="font-size:0.82rem; margin-left:4px;"></i>
                             </a>
                         </div>
                     </article>

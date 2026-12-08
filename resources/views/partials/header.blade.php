@@ -591,10 +591,30 @@
                 <button type="button" class="wp-nav-link" aria-haspopup="true" aria-expanded="false" id="navSolutionsBtn">
                     What We Do <i class="fa-solid fa-chevron-down caret" aria-hidden="true"></i>
                 </button>
-                <div class="wp-dropdown" aria-labelledby="navSolutionsBtn">
-                    <a href="{{ route('home') }}#method" class="wp-drop-item">
-                        <span class="wp-drop-title">The Nexteck Method</span>
-                        <span class="wp-drop-sub">4-Stage diagnostic framework &amp; governance</span>
+                <div class="wp-dropdown" style="min-width:310px;" aria-labelledby="navSolutionsBtn">
+                    <a href="{{ route('services.index') }}" class="wp-drop-item" style="background:#F8F5FA;">
+                        <span class="wp-drop-title" style="color:#382356;">All Software &amp; IT Services <i class="fa-solid fa-arrow-right" style="font-size:0.75rem; margin-left:4px;"></i></span>
+                        <span class="wp-drop-sub">UK, USA &amp; UAE enterprise capabilities</span>
+                    </a>
+                    <a href="{{ route('services.show', 'custom-software-development') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">Custom Software Development</span>
+                        <span class="wp-drop-sub">Bespoke web platforms, portals &amp; client-owned IP</span>
+                    </a>
+                    <a href="{{ route('services.show', 'ai-development') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">AI Development &amp; Integration</span>
+                        <span class="wp-drop-sub">Custom AI agents, document AI &amp; governance</span>
+                    </a>
+                    <a href="{{ route('services.show', 'business-automation') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">Business Process Automation</span>
+                        <span class="wp-drop-sub">Workflow automation &amp; live KPI pipelines</span>
+                    </a>
+                    <a href="{{ route('services.show', 'erp-development') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">ERP &amp; CRM Development</span>
+                        <span class="wp-drop-sub">Custom ERP, CRM &amp; <span style="color:#382356;">System Integration</span></span>
+                    </a>
+                    <a href="{{ route('services.show', 'it-consulting') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">IT Consulting &amp; Strategy</span>
+                        <span class="wp-drop-sub">4-stage diagnostic audit &amp; 90-day roadmap</span>
                     </a>
                     <a href="{{ route('cybersecurity.index') }}" class="wp-drop-item">
                         <span class="wp-drop-title">Cyber Security &amp; Audit</span>
@@ -652,17 +672,17 @@
                         <span class="wp-drop-title">Oil, Gas &amp; Petrochemicals</span>
                         <span class="wp-drop-sub">API 6D valves, telemetry &amp; OEM sourcing</span>
                     </a>
-                    <a href="{{ route('industries.show', 'railways-pearlconrail') }}" class="wp-drop-item">
+                    <a href="{{ route('industries.show', 'railways') }}" class="wp-drop-item">
                         <span class="wp-drop-title">Railways (pearlconrail.co.uk)</span>
                         <span class="wp-drop-sub">Rolling stock, bogies &amp; signalling spares</span>
                     </a>
-                    <a href="{{ route('industries.show', 'smart-factory-automation') }}" class="wp-drop-item">
-                        <span class="wp-drop-title">Smart Factory &amp; Automation</span>
+                    <a href="{{ route('industries.show', 'manufacturing-plants') }}" class="wp-drop-item">
+                        <span class="wp-drop-title">Manufacturing &amp; Smart Automation</span>
                         <span class="wp-drop-sub">SCADA, PLC, sensors &amp; predictive maintenance</span>
                     </a>
                     <div class="wp-drop-divider"></div>
                     <a href="{{ route('industries.index') }}" class="wp-drop-item" style="color:#382356; font-weight:700;">
-                        <span>View All 9 Specialized Sectors <i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i></span>
+                        <span>View All Specialized Sectors <i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i></span>
                     </a>
                 </div>
             </div>
@@ -859,7 +879,7 @@
             <button type="button" class="drawer-close-btn" id="wpCloseEnterpriseDrawer" aria-label="Close panel">&times;</button>
         </div>
         <div class="drawer-body">
-            <h4 class="drawer-title">Bespoke Software Architecture &amp; IT Strategy</h4>
+            <p class="drawer-title">Bespoke Software Architecture &amp; IT Strategy</p>
             <p class="drawer-desc">Accelerating Regulated Industries &amp; SMEs across the UK, Europe &amp; Global Supply Chains.</p>
             
             <div class="drawer-contact-block">
